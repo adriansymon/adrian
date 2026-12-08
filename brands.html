@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brands & Ventures — Adrian Symon</title>
+  <meta name="description" content="Endorsed brand architecture featuring Altitudian, Acadestian, Adrian Soco Photography, Professional Portfolio, and Future Ventures.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('as-theme');
+        document.documentElement.setAttribute('data-theme', saved || 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Ambient Glassmorphism Orbs + Three.js WebGL 3D Canvas -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner glass-nav">
+      <a href="index.html" class="brand-lockup" aria-label="Adrian Symon Home">
+        <img src="assets/logo-wordmark.png" alt="Adrian Symon" class="wordmark-img wordmark-light">
+        <img src="assets/logo-wordmark-dark.png" alt="Adrian Symon" class="wordmark-img wordmark-dark">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="brands.html" class="nav-link active" aria-current="page">Brands &amp; Ventures</a></li>
+          <li><a href="projects.html" class="nav-link">Career &amp; Projects</a></li>
+          <li><a href="photography.html" class="nav-link">Photography &amp; Adventures</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" title="Switch Light / Dark Glassmorphism">
+          <span class="switch-track">
+            <span class="switch-thumb">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="glass-panel page-hero-panel">
+          <span class="eyebrow">Endorsed Brand Architecture</span>
+          <h1>Brands &amp; Ventures</h1>
+          <p>
+            Each venture maintains its own distinct logo, voice, and purpose while sharing a common standard of craft and clarity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Architecture Tree -->
+    <section class="section">
+      <div class="container">
+        <div class="glass-panel arch-tree">
+          <div class="arch-parent">
+            <img src="assets/logo-wordmark.png" alt="Adrian Symon">
+            <span>Personal Master Brand</span>
+          </div>
+          <div class="arch-children">
+            <div class="arch-node">
+              <strong>Altitudian</strong>
+              <span>Outdoor &amp; Mountaineering</span>
+            </div>
+            <div class="arch-node">
+              <strong>Acadestian</strong>
+              <span>Academic &amp; EdTech</span>
+            </div>
+            <div class="arch-node">
+              <strong>Adrian Soco Photography</strong>
+              <span>Visual Storytelling</span>
+            </div>
+            <div class="arch-node">
+              <strong>Professional Portfolio</strong>
+              <span>Analytics &amp; BI</span>
+            </div>
+            <div class="arch-node">
+              <strong>Future Ventures</strong>
+              <span>Expandable Lab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Flagship Brands -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Flagship Platforms</span>
+          <h2 class="section-title">Live Websites</h2>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 2.5rem;">
+          <article class="card brand-featured brand-altitudian">
+            <div class="brand-card-top">
+              <div class="brand-logo-box">
+                <img src="assets/logo-altitudian.png" alt="Altitudian Logo">
+              </div>
+              <span class="brand-badge live">Adventurous &middot; Live</span>
+            </div>
+            <h3>Altitudian</h3>
+            <p class="endorsement">Altitudian &mdash; Founded by Adrian Symon</p>
+            <p>
+              Hiking, mountaineering, exploration, and outdoor web applications built for those who measure growth in elevation and resilience.
+            </p>
+            <div class="card-footer">
+              <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Altitudian &#8599;</a>
+              <span class="chip">Outdoor &amp; Exploration</span>
+            </div>
+          </article>
+
+          <article class="card brand-featured brand-acadestian">
+            <div class="brand-card-top">
+              <div class="brand-logo-box">
+                <img src="assets/logo-acadestian.png" alt="Acadestian Logo">
+              </div>
+              <span class="brand-badge live">Intellectual &middot; Live</span>
+            </div>
+            <h3>Acadestian</h3>
+            <p class="endorsement">Acadestian &mdash; Created by Adrian Symon</p>
+            <p>
+              Academic resources, educational web applications, and structured learning companions supporting clarity, discipline, and curiosity.
+            </p>
+            <div class="card-footer">
+              <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Acadestian &#8599;</a>
+              <span class="chip">Education &amp; Learning</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="brand-badge" style="margin-bottom: 0.9rem;">Creative</span>
+            <h3>Adrian Soco Photography</h3>
+            <p class="endorsement">By Adrian Symon</p>
+            <p>Portrait, landscape, and visual storytelling curated from mountain expeditions and everyday moments.</p>
+            <div class="card-footer">
+              <a href="photography.html" class="btn btn-secondary btn-sm">Open Gallery &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="brand-badge" style="margin-bottom: 0.9rem;">Professional</span>
+            <h3>Professional Portfolio</h3>
+            <p class="endorsement">Analytics &amp; Digital Solutions</p>
+            <p>Business analytics, reporting systems, BI dashboards, and purposeful digital tools.</p>
+            <div class="card-footer">
+              <a href="projects.html" class="btn btn-secondary btn-sm">View Work &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="placeholder-tag">Expandable Slot</span>
+            <h3>Future Ventures</h3>
+            <p class="endorsement">In Exploration</p>
+            <p>Reserved space for upcoming applications, independent products, and multidisciplinary collaborations.</p>
+            <div class="card-footer">
+              <a href="contact.html" class="btn btn-secondary btn-sm">Pitch an Idea &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="glass-panel footer-panel">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="brand-lockup" aria-label="Adrian Symon Home">
+              <img src="assets/logo-wordmark.png" alt="Adrian Symon" class="wordmark-img wordmark-light">
+              <img src="assets/logo-wordmark-dark.png" alt="Adrian Symon" class="wordmark-img wordmark-dark">
+            </a>
+            <p class="footer-statement">
+              A multidisciplinary personal brand built upon intelligence, exploration, creativity, and continuous growth.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Me</a></li>
+              <li><a href="brands.html">Brands &amp; Ventures</a></li>
+              <li><a href="projects.html">Career &amp; Projects</a></li>
+              <li><a href="photography.html">Photography &amp; Adventures</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Ecosystem</h4>
+            <ul>
+              <li><a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer">Altitudian &#8599;</a></li>
+              <li><a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer">Acadestian &#8599;</a></li>
+              <li><a href="photography.html">Adrian Soco Photography</a></li>
+              <li><a href="projects.html">Professional Portfolio</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+              <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn (Update Link) &#8599;</a></li>
+              <li><a href="contact.html">Send an Inquiry</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2026</span> Adrian Symon Soco. All rights reserved.</p>
+          <p class="footer-motto">Defined by Purpose. Driven by Possibility.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js WebGL 3D Library (CDN, zero build step) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

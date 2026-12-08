@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photography & Adventures — Adrian Symon</title>
+  <meta name="description" content="Adrian Soco Photography gallery and outdoor hiking milestones connected with Altitudian.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('as-theme');
+        document.documentElement.setAttribute('data-theme', saved || 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Ambient Glassmorphism Orbs + Three.js WebGL 3D Canvas -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner glass-nav">
+      <a href="index.html" class="brand-lockup" aria-label="Adrian Symon Home">
+        <img src="assets/logo-wordmark.png" alt="Adrian Symon" class="wordmark-img wordmark-light">
+        <img src="assets/logo-wordmark-dark.png" alt="Adrian Symon" class="wordmark-img wordmark-dark">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="brands.html" class="nav-link">Brands &amp; Ventures</a></li>
+          <li><a href="projects.html" class="nav-link">Career &amp; Projects</a></li>
+          <li><a href="photography.html" class="nav-link active" aria-current="page">Photography &amp; Adventures</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" title="Switch Light / Dark Glassmorphism">
+          <span class="switch-track">
+            <span class="switch-thumb">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="glass-panel page-hero-panel">
+          <span class="eyebrow">Photography &amp; Adventures</span>
+          <h1>Frames, Summits &amp; Stories</h1>
+          <p>
+            Visual storytelling through <strong>Adrian Soco Photography</strong> and outdoor milestones documented alongside <strong>Altitudian</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Adrian Soco Photography</span>
+          <h2 class="section-title">Selected Photographic Works</h2>
+          <p class="section-lead">Drop your photos into <code>assets/photo-1.jpg</code> through <code>photo-6.jpg</code>. Click any card to open the glass lightbox.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card gallery-card" data-title="[Photo Title 01 — Summit Dawn]" data-caption="[Location, Date · Brief story behind the frame]">
+            <div class="media-slot">
+              <img src="assets/photo-1.jpg" alt="Photography work 1" onerror="this.style.display='none';">
+              <div class="media-fallback"><strong>Photo Slot 01</strong><code>assets/photo-1.jpg</code></div>
+            </div>
+            <div class="gallery-meta"><h3>[Photo Title 01]</h3><p>[Landscape &middot; Location]</p></div>
+          </article>
+
+          <article class="card gallery-card" data-title="[Photo Title 02 — Ridge Line]" data-caption="[Location, Date · Brief story behind the frame]">
+            <div class="media-slot">
+              <img src="assets/photo-2.jpg" alt="Photography work 2" onerror="this.style.display='none';">
+              <div class="media-fallback"><strong>Photo Slot 02</strong><code>assets/photo-2.jpg</code></div>
+            </div>
+            <div class="gallery-meta"><h3>[Photo Title 02]</h3><p>[Expedition &middot; Location]</p></div>
+          </article>
+
+          <article class="card gallery-card" data-title="[Photo Title 03 — Quiet Portrait]" data-caption="[Location, Date · Brief story behind the frame]">
+            <div class="media-slot">
+              <img src="assets/photo-3.jpg" alt="Photography work 3" onerror="this.style.display='none';">
+              <div class="media-fallback"><strong>Photo Slot 03</strong><code>assets/photo-3.jpg</code></div>
+            </div>
+            <div class="gallery-meta"><h3>[Photo Title 03]</h3><p>[Portrait &middot; Location]</p></div>
+          </article>
+
+          <article class="card gallery-card" data-title="[Photo Title 04 — Sea of Clouds]" data-caption="[Location, Date · Brief story behind the frame]">
+            <div class="media-slot">
+              <img src="assets/photo-4.jpg" alt="Photography work 4" onerror="this.style.display='none';">
+              <div class="media-fallback"><strong>Photo Slot 04</strong><code>assets/photo-4.jpg</code></div>
+            </div>
+            <div class="gallery-meta"><h3>[Photo Title 04]</h3><p>[Mountain &middot; Location]</p></div>
+          </article>
+
+          <article class="card gallery-card" data-title="[Photo Title 05 — Street & Geometry]" data-caption="[Location, Date · Brief story behind the frame]">
+            <div class="media-slot">
+              <img src="assets/photo-5.jpg" alt="Photography work 5" onerror="this.style.display='none';">
+              <div class="media-fallback"><strong>Photo Slot 05</strong><code>assets/photo-5.jpg</code></div>
+            </div>
+            <div class="gallery-meta"><h3>[Photo Title 05]</h3><p>[Visual Story &middot; Location]</p></div>
+          </article>
+
+          <article class="card gallery-card" data-title="[Photo Title 06 — Trail Horizon]" data-caption="[Location, Date · Brief story behind the frame]">
+            <div class="media-slot">
+              <img src="assets/photo-6.jpg" alt="Photography work 6" onerror="this.style.display='none';">
+              <div class="media-fallback"><strong>Photo Slot 06</strong><code>assets/photo-6.jpg</code></div>
+            </div>
+            <div class="gallery-meta"><h3>[Photo Title 06]</h3><p>[Nature &middot; Location]</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Adventures &amp; Expeditions</span>
+          <h2 class="section-title">Hiking Milestones</h2>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 2.5rem;">
+          <article class="card">
+            <span class="placeholder-tag">Milestone 01</span>
+            <h3>[Mountain / Trail Name]</h3>
+            <p class="endorsement">[Elevation &middot; Month YYYY]</p>
+            <p>[Short reflection on the climb, trail conditions, or personal takeaway from this expedition.]</p>
+          </article>
+
+          <article class="card">
+            <span class="placeholder-tag">Milestone 02</span>
+            <h3>[Mountain / Trail Name]</h3>
+            <p class="endorsement">[Elevation &middot; Month YYYY]</p>
+            <p>[Short reflection on the climb, trail conditions, or personal takeaway from this expedition.]</p>
+          </article>
+
+          <article class="card">
+            <span class="placeholder-tag">Milestone 03</span>
+            <h3>[Mountain / Trail Name]</h3>
+            <p class="endorsement">[Elevation &middot; Month YYYY]</p>
+            <p>[Short reflection on the climb, trail conditions, or personal takeaway from this expedition.]</p>
+          </article>
+        </div>
+
+        <div class="glass-panel quote-band">
+          <div class="brand-logo-box" style="margin: 0 auto 1.25rem;">
+            <img src="assets/logo-altitudian.png" alt="Altitudian Logo">
+          </div>
+          <blockquote>Explore Full Trail Chronicles on Altitudian</blockquote>
+          <p>Discover trail logs, mountaineering resources, and outdoor web tools created under the Altitudian brand.</p>
+          <div style="margin-top: 1.5rem;">
+            <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Altitudian &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="glass-panel lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <h3 id="lightbox-title" style="margin-bottom: 0.35rem;"></h3>
+      <p id="lightbox-caption" style="color: var(--text-secondary); font-size: 0.92rem;"></p>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="glass-panel footer-panel">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="brand-lockup" aria-label="Adrian Symon Home">
+              <img src="assets/logo-wordmark.png" alt="Adrian Symon" class="wordmark-img wordmark-light">
+              <img src="assets/logo-wordmark-dark.png" alt="Adrian Symon" class="wordmark-img wordmark-dark">
+            </a>
+            <p class="footer-statement">
+              A multidisciplinary personal brand built upon intelligence, exploration, creativity, and continuous growth.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Me</a></li>
+              <li><a href="brands.html">Brands &amp; Ventures</a></li>
+              <li><a href="projects.html">Career &amp; Projects</a></li>
+              <li><a href="photography.html">Photography &amp; Adventures</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Ecosystem</h4>
+            <ul>
+              <li><a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer">Altitudian &#8599;</a></li>
+              <li><a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer">Acadestian &#8599;</a></li>
+              <li><a href="photography.html">Adrian Soco Photography</a></li>
+              <li><a href="projects.html">Professional Portfolio</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+              <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn (Update Link) &#8599;</a></li>
+              <li><a href="contact.html">Send an Inquiry</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2026</span> Adrian Symon Soco. All rights reserved.</p>
+          <p class="footer-motto">Defined by Purpose. Driven by Possibility.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js WebGL 3D Library (CDN, zero build step) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
