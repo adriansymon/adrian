@@ -4,1278 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adrian Symon — Defined by Purpose. Driven by Possibility.</title>
-  <meta name="description" content="Personal master brand and portfolio of Adrian Symon Soco — Analyst, Explorer, Creator, and Lifelong Learner. Featuring Altitudian, Acadestian, photography, and digital solutions.">
-
-  <!--
-    =========================================================================
-    GITHUB PAGES QUICK-START GUIDE
-    =========================================================================
-    1. Upload this file as `index.html` to the root of your GitHub repo
-       (e.g., `adriansymon.github.io`).
-    2. Create an `assets/` folder in the same repo and drop in your images:
-         - assets/logo.png                 (Your illustrated portrait logo)
-         - assets/profile.jpg              (Optional personal portrait)
-         - assets/altitudian-preview.jpg   (Optional Altitudian preview)
-         - assets/acadestian-preview.jpg   (Optional Acadestian preview)
-         - assets/photo-1.jpg .. photo-6.jpg (Photography gallery slots)
-       Until you add them, clean fallbacks and filename guides appear automatically.
-    3. Search for `[Placeholder` or `<!-- EDIT:` to swap in your real bio,
-       career roles, projects, hikes, and social links.
-    4. Enable GitHub Pages in Settings -> Pages -> Deploy from branch (main / root).
-    =========================================================================
-  -->
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23234560'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23FFFFFF'%3EAS%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Personal brand portfolio of Adrian Symon Soco — Analyst, Explorer, Creator, and Lifelong Learner. Featuring Altitudian, Acadestian, photography, and digital solutions.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
-
-  <!-- Prevent flash of wrong theme on load -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
   <script>
     (function () {
       try {
-        const saved = localStorage.getItem('as-theme');
+        var saved = localStorage.getItem('as-theme');
         document.documentElement.setAttribute('data-theme', saved || 'light');
-      } catch (err) {
+      } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
-
-  <style>
-    /* =========================================================
-       ADRIAN SYMON — OFFICIAL BRAND DESIGN SYSTEM
-       Palette:
-         Signature Navy  : #234560
-         Midnight Blue   : #112638
-         Slate Blue      : #64788A
-         Brushed Silver  : #C5CDD5
-         Off White       : #F5F7FA
-         Pure White      : #FFFFFF
-       Sub-brand accents : Altitudian (#2D6A4F), Acadestian (#1F7A8C)
-       Typography        : Manrope (Headings) + Inter (Body)
-       ========================================================= */
-
-    :root {
-      --navy: #234560;
-      --navy-hover: #1a354b;
-      --midnight: #112638;
-      --slate: #64788A;
-      --silver: #C5CDD5;
-      --off-white: #F5F7FA;
-      --white: #FFFFFF;
-
-      /* Sub-brand subtle accents */
-      --altitudian-accent: #2D6A4F;
-      --acadestian-accent: #176B70;
-
-      /* Light Mode Semantic Tokens (Default) */
-      --bg-body: var(--off-white);
-      --bg-surface: var(--white);
-      --bg-surface-alt: #EDF1F6;
-      --bg-header: rgba(255, 255, 255, 0.9);
-      --text-primary: #112638;
-      --text-secondary: #4E6274;
-      --text-muted: #64788A;
-      --border-color: rgba(35, 69, 96, 0.14);
-      --border-strong: rgba(35, 69, 96, 0.28);
-      --shadow-sm: 0 2px 8px rgba(17, 38, 56, 0.05);
-      --shadow-md: 0 10px 28px rgba(17, 38, 56, 0.08);
-      --shadow-lg: 0 18px 44px rgba(17, 38, 56, 0.12);
-      --placeholder-bg: #E8EEF4;
-      --placeholder-border: #B5C2CE;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --max-width: 1140px;
-      --transition: 0.22s ease;
-    }
-
-    [data-theme="dark"] {
-      --bg-body: #112638;
-      --bg-surface: #173147;
-      --bg-surface-alt: #1D3B54;
-      --bg-header: rgba(17, 38, 56, 0.92);
-      --text-primary: #F5F7FA;
-      --text-secondary: #C5CDD5;
-      --text-muted: #93A7B8;
-      --border-color: rgba(197, 205, 213, 0.14);
-      --border-strong: rgba(197, 205, 213, 0.28);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.32);
-      --shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.42);
-      --placeholder-bg: #1B3750;
-      --placeholder-border: #3B5B76;
-    }
-
-    /* Reset & Base */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: var(--bg-body);
-      color: var(--text-primary);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color var(--transition), color var(--transition);
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4, .brand-name {
-      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-primary);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    ul {
-      list-style: none;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85em;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: -48px;
-      left: 1rem;
-      background: var(--navy);
-      color: var(--white);
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-sm);
-      z-index: 1000;
-    }
-
-    .skip-link:focus {
-      top: 1rem;
-    }
-
-    /* =========================================================
-       STICKY HEADER & NAVIGATION
-       ========================================================= */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--bg-header);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-      transition: background-color var(--transition), border-color var(--transition);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 74px;
-      gap: 1.25rem;
-    }
-
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--white);
-      border: 1.5px solid var(--border-strong);
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-mark img,
-    .brand-mark svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-weight: 800;
-      font-size: 0.96rem;
-      letter-spacing: 0.14em;
-      color: var(--text-primary);
-    }
-
-    .brand-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-    }
-
-    .nav-list {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .nav-link {
-      font-size: 0.87rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.5rem 0.75rem;
-      border-radius: var(--radius-sm);
-      transition: color var(--transition), background-color var(--transition);
-      white-space: nowrap;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--text-primary);
-      background: var(--bg-surface-alt);
-    }
-
-    .nav-link.active {
-      font-weight: 600;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .theme-toggle {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .theme-toggle svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    [data-theme="light"] .icon-sun { display: none; }
-    [data-theme="light"] .icon-moon { display: block; }
-    [data-theme="dark"] .icon-sun { display: block; }
-    [data-theme="dark"] .icon-moon { display: none; }
-
-    .menu-toggle {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-    }
-
-    .menu-toggle span {
-      width: 18px;
-      height: 2px;
-      background: var(--text-primary);
-      border-radius: 2px;
-      transition: transform var(--transition), opacity var(--transition);
-    }
-
-    /* =========================================================
-       CLIENT-SIDE PAGE ROUTING VIEWS
-       ========================================================= */
-    .page-view {
-      display: none;
-      animation: fadeInPage 0.25s ease;
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    @keyframes fadeInPage {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =========================================================
-       BUTTONS & SHARED ELEMENTS
-       ========================================================= */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      font-family: 'Manrope', sans-serif;
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 0.78rem 1.45rem;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid transparent;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .btn-primary {
-      background: var(--navy);
-      color: var(--white);
-      border-color: var(--navy);
-    }
-
-    .btn-primary:hover {
-      background: var(--navy-hover);
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-    }
-
-    [data-theme="dark"] .btn-primary {
-      background: var(--white);
-      color: var(--midnight);
-      border-color: var(--white);
-    }
-
-    [data-theme="dark"] .btn-primary:hover {
-      background: var(--silver);
-      border-color: var(--silver);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-surface-alt);
-      transform: translateY(-1px);
-    }
-
-    .btn-sm {
-      padding: 0.52rem 1rem;
-      font-size: 0.84rem;
-    }
-
-    .section {
-      padding: 4.5rem 0;
-    }
-
-    .section-alt {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .section-header {
-      max-width: 680px;
-      margin-bottom: 2.5rem;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--slate);
-      margin-bottom: 0.75rem;
-    }
-
-    [data-theme="dark"] .eyebrow {
-      color: var(--silver);
-    }
-
-    .section-title {
-      font-size: clamp(1.7rem, 3vw, 2.35rem);
-      font-weight: 800;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-lead {
-      font-size: 1.04rem;
-      color: var(--text-secondary);
-    }
-
-    .page-hero {
-      padding: 4rem 0 2.75rem;
-      border-bottom: 1px solid var(--border-color);
-      background: var(--bg-surface);
-    }
-
-    .page-hero h1 {
-      font-size: clamp(2rem, 4vw, 2.9rem);
-      font-weight: 800;
-      margin-bottom: 0.85rem;
-    }
-
-    .page-hero p {
-      max-width: 680px;
-      font-size: 1.06rem;
-      color: var(--text-secondary);
-    }
-
-    /* =========================================================
-       HOME HERO
-       ========================================================= */
-    .hero {
-      padding: 4.5rem 0 4.25rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .hero-roles {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--slate);
-      margin-bottom: 1rem;
-    }
-
-    [data-theme="dark"] .hero-roles {
-      color: var(--silver);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.25rem, 4.5vw, 3.45rem);
-      font-weight: 800;
-      line-height: 1.12;
-      margin-bottom: 1.15rem;
-    }
-
-    .hero-lead {
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.85rem;
-      max-width: 580px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .hero-meta-item strong {
-      display: block;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .hero-meta-item span {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .hero-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      box-shadow: var(--shadow-md);
-      text-align: center;
-    }
-
-    .hero-logo-frame {
-      width: 210px;
-      height: 210px;
-      margin: 0 auto 1.35rem;
-      border-radius: 50%;
-      background: var(--white);
-      border: 3px solid var(--border-color);
-      padding: 0.65rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hero-logo-frame img,
-    .hero-logo-frame svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .hero-card-name {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.16em;
-      margin-bottom: 0.35rem;
-    }
-
-    .hero-card-motto {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-style: italic;
-      margin-bottom: 1.1rem;
-    }
-
-    .pillar-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.45rem;
-    }
-
-    .chip {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.32rem 0.72rem;
-      border-radius: 999px;
-      background: var(--bg-surface-alt);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-color);
-    }
-
-    /* =========================================================
-       GRIDS, CARDS & FEATURED BRANDS
-       ========================================================= */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-
-    .card-featured {
-      position: relative;
-      overflow: hidden;
-      padding: 2rem;
-    }
-
-    .card-featured::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--navy);
-    }
-
-    .card-featured.brand-altitudian::before {
-      background: var(--altitudian-accent);
-    }
-
-    .card-featured.brand-acadestian::before {
-      background: var(--acadestian-accent);
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      background: var(--bg-surface-alt);
-      color: var(--text-secondary);
-      width: fit-content;
-      margin-bottom: 1rem;
-    }
-
-    .brand-badge.live::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #2D9D78;
-    }
-
-    .endorsement {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .card h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-footer {
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    /* Placeholder Badges & Media Slots */
-    .placeholder-tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
-      background: var(--placeholder-bg);
-      color: var(--text-muted);
-      border: 1px dashed var(--placeholder-border);
-      margin-bottom: 0.85rem;
-      width: fit-content;
-    }
-
-    .media-slot {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: var(--placeholder-bg);
-      border: 1px dashed var(--placeholder-border);
-      margin-bottom: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .media-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: relative;
-      z-index: 2;
-    }
-
-    .media-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      z-index: 1;
-    }
-
-    .media-fallback code {
-      margin-top: 0.35rem;
-      font-size: 0.76rem;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-    }
-
-    /* Architecture Tree */
-    .arch-tree {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 2rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-    }
-
-    .arch-parent {
-      background: var(--navy);
-      color: var(--white);
-      padding: 1rem 2rem;
-      border-radius: var(--radius-md);
-      text-align: center;
-      min-width: 260px;
-    }
-
-    [data-theme="dark"] .arch-parent {
-      background: var(--white);
-      color: var(--midnight);
-    }
-
-    .arch-parent strong {
-      display: block;
-      font-family: 'Manrope', sans-serif;
-      letter-spacing: 0.14em;
-      font-size: 1rem;
-    }
-
-    .arch-parent span {
-      font-size: 0.8rem;
-      opacity: 0.85;
-    }
-
-    .arch-children {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.9rem;
-      width: 100%;
-    }
-
-    .arch-node {
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 0.9rem;
-      text-align: center;
-    }
-
-    .arch-node strong {
-      display: block;
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.88rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .arch-node span {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    /* Filter Bar (Projects) */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 2rem;
-    }
-
-    .filter-btn {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.52rem 1.05rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--navy);
-      color: var(--white);
-      border-color: var(--navy);
-    }
-
-    [data-theme="dark"] .filter-btn:hover,
-    [data-theme="dark"] .filter-btn.active {
-      background: var(--white);
-      color: var(--midnight);
-      border-color: var(--white);
-    }
-
-    .project-card.hidden {
-      display: none;
-    }
-
-    /* Timeline */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      border-left: 2px solid var(--border-strong);
-      padding-left: 1.5rem;
-    }
-
-    .timeline-item {
-      position: relative;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.4rem 1.6rem;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -1.96rem;
-      top: 1.6rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--navy);
-      border: 2px solid var(--bg-body);
-    }
-
-    [data-theme="dark"] .timeline-item::before {
-      background: var(--silver);
-    }
-
-    .timeline-date {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.3rem;
-    }
-
-    /* Photography Gallery & Lightbox */
-    .gallery-card {
-      padding: 1rem;
-      cursor: pointer;
-    }
-
-    .gallery-card .media-slot {
-      aspect-ratio: 4 / 3;
-      margin-bottom: 0.85rem;
-    }
-
-    .gallery-meta h3 {
-      font-size: 1rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .gallery-meta p {
-      font-size: 0.84rem;
-      margin-bottom: 0;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 22, 34, 0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      z-index: 1000;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-content {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      max-width: 780px;
-      width: 100%;
-      padding: 1.5rem;
-      position: relative;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 0.85rem;
-      right: 0.85rem;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface-alt);
-      color: var(--text-primary);
-      font-size: 1.25rem;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color var(--transition), transform var(--transition);
-    }
-
-    .lightbox-close:hover {
-      background: var(--border-color);
-      transform: scale(1.05);
-    }
-
-    .lightbox-img {
-      width: 100%;
-      max-height: 60vh;
-      object-fit: contain;
-      border-radius: var(--radius-sm);
-      display: block;
-    }
-
-    .lightbox-frame {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: var(--radius-sm);
-      border: 1px dashed var(--placeholder-border);
-      background: var(--placeholder-bg);
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-    }
-
-    .lightbox-frame code {
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-    }
-
-    /* Quote / CTA Band */
-    .quote-band {
-      background: var(--navy);
-      color: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 2.75rem 2rem;
-      text-align: center;
-    }
-
-    [data-theme="dark"] .quote-band {
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-strong);
-    }
-
-    .quote-band blockquote {
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-
-    .quote-band p {
-      color: var(--silver);
-      max-width: 660px;
-      margin: 0 auto;
-    }
-
-    /* Contact Form */
-    .form-group {
-      margin-bottom: 1.15rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      color: var(--text-primary);
-    }
-
-    .form-control {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 0.75rem 0.95rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-body);
-      color: var(--text-primary);
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(35, 69, 96, 0.16);
-    }
-
-    textarea.form-control {
-      min-height: 135px;
-      resize: vertical;
-    }
-
-    .form-status {
-      margin-top: 0.9rem;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--border-color);
-      display: none;
-    }
-
-    .form-status.visible {
-      display: block;
-    }
-
-    /* Footer */
-    .site-footer {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-color);
-      padding: 3.75rem 0 2rem;
-      margin-top: 2rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
-      gap: 2.25rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .footer-statement {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      max-width: 320px;
-    }
-
-    .footer-col h4 {
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-primary);
-      margin-bottom: 0.9rem;
-    }
-
-    .footer-col ul {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .footer-col a {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      transition: color var(--transition);
-    }
-
-    .footer-col a:hover {
-      color: var(--text-primary);
-    }
-
-    .footer-bottom {
-      padding-top: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .footer-motto {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 600;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .hero-grid,
-      .grid-2,
-      .grid-3,
-      .grid-4,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .arch-children {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .site-nav {
-        position: absolute;
-        top: 74px;
-        left: 0;
-        right: 0;
-        background: var(--bg-surface);
-        border-bottom: 1px solid var(--border-color);
-        padding: 1rem 1.5rem 1.4rem;
-        display: none;
-        box-shadow: var(--shadow-md);
-      }
-
-      .site-nav.open {
-        display: block;
-      }
-
-      .nav-list {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .nav-link {
-        padding: 0.7rem 0.85rem;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .arch-children {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 3rem 0;
-      }
-
-      .section {
-        padding: 3.25rem 0;
-      }
-    }
-  </style>
 </head>
 <body>
-  <!-- Reusable Vector Portrait Logo Definition (No ® symbol) -->
-  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-    <symbol id="adrian-logo" viewBox="0 0 400 400">
-      <path fill="#234560" fill-rule="evenodd" d="M236 28Q222 28 212 31Q203 34 198 38Q193 42 190 46Q188 51 178 55Q168 59 163 64Q158 69 156 74Q153 78 152 94Q151 110 154 126Q156 141 154 149Q152 157 156 170Q160 182 154 184Q149 186 146 188Q144 191 140 202Q137 214 116 216Q95 218 84 224Q74 230 68 240Q61 250 59 262Q57 274 52 282Q48 290 50 292Q53 295 62 285Q71 275 88 265Q104 255 109 256Q114 258 124 267Q133 276 141 290Q149 303 154 318Q159 332 162 348Q164 363 182 368Q199 372 198 359Q197 346 194 330Q190 315 182 297Q175 279 198 294Q221 308 224 309Q228 310 228 308Q229 307 207 290Q185 274 164 254Q143 234 146 215Q150 196 152 194Q155 192 156 198Q156 204 160 212Q165 219 175 228Q185 238 200 248Q214 259 220 267Q226 275 238 299Q250 323 256 347Q261 371 264 372Q266 372 268 372Q269 371 266 358Q264 345 264 336Q264 328 268 320Q271 312 280 300Q289 288 297 302Q305 317 311 336Q317 356 324 352Q331 349 324 324Q318 298 326 306Q335 314 340 326Q345 337 348 335Q352 333 346 320Q339 306 321 291Q303 276 310 270Q317 264 317 262Q317 260 308 250Q300 240 306 228Q313 215 318 196Q322 176 326 173Q331 170 336 158Q340 147 340 144Q340 141 332 138Q325 136 324 134Q323 132 324 112Q326 91 330 93Q333 95 333 92Q333 88 330 80Q327 71 324 67Q320 63 324 62Q327 62 324 58Q321 55 310 48Q299 42 288 38Q278 34 264 31Q250 28 236 28ZM254 268Q263 259 264 262Q264 264 262 272Q259 281 256 284Q252 286 248 286Q243 286 244 282Q244 278 254 268ZM290 254Q296 248 301 253Q306 258 306 260Q307 262 293 274Q279 287 270 302Q261 316 262 310Q262 303 267 290Q272 278 278 270Q283 261 290 254ZM294 146Q294 145 296 143Q298 141 302 140Q306 139 318 140Q329 141 328 142Q328 144 325 145Q322 146 322 148Q323 150 328 150Q332 150 330 158Q328 167 323 170Q318 172 310 171Q302 170 300 168Q297 165 296 159Q294 153 297 151Q300 149 302 152Q304 154 306 154Q309 154 310 152Q312 149 314 150Q316 152 316 150Q317 148 314 146Q311 143 306 143Q302 143 298 146Q295 148 294 146ZM158 150Q160 144 164 142Q167 139 170 140Q173 140 179 144Q185 147 187 154Q189 160 192 159Q196 158 196 152Q196 145 197 144Q198 143 210 142Q223 141 224 143Q226 145 228 155Q229 165 232 168Q234 170 241 172Q248 173 254 173Q260 173 264 172Q269 170 272 166Q275 163 278 156Q280 149 282 148Q285 146 290 161Q294 176 294 180Q294 183 291 186Q288 188 282 186Q277 185 272 186Q268 187 266 184Q263 182 264 186Q264 190 275 192Q286 194 292 192Q298 189 298 180Q298 172 307 174Q316 177 312 194Q309 210 300 226Q290 243 287 246Q284 249 280 250Q276 252 267 252Q258 252 243 246Q228 239 218 232Q207 225 200 218Q194 211 191 200Q188 189 184 190Q181 192 178 192Q175 191 170 185Q165 179 161 168Q157 157 158 150ZM268 222Q268 224 270 226Q271 227 278 227Q285 227 287 224Q289 222 279 221Q269 220 268 222ZM267 207Q256 211 256 212Q257 213 266 212Q275 211 286 212Q296 214 293 209Q290 204 286 205Q283 206 280 204Q278 203 267 207ZM170 146Q167 145 165 147Q163 149 163 154Q163 159 164 160Q165 160 166 156Q168 151 172 154Q176 158 173 162Q170 165 170 168Q170 170 176 174Q182 179 183 177Q184 175 182 172Q180 170 180 163Q180 156 176 151Q172 146 170 146ZM232 152Q231 140 234 138Q237 135 247 135Q257 135 265 138Q273 140 274 144Q276 148 273 156Q270 163 268 165Q266 167 256 168Q246 169 240 166Q233 163 232 152ZM241 142Q235 145 236 146Q237 147 241 146Q245 144 248 148Q251 151 254 150Q256 150 258 148Q259 145 262 147Q266 149 264 146Q263 142 260 140Q257 139 252 139Q247 139 241 142ZM210 134Q198 135 199 130Q200 125 207 118Q214 110 216 100Q217 89 220 86Q222 84 230 81Q238 78 248 78Q257 78 267 81Q277 84 284 83Q291 82 296 83Q301 84 306 90Q312 96 315 108Q318 119 318 124Q317 128 308 128Q298 129 295 134Q292 139 286 139Q280 139 276 136Q273 134 274 130Q274 127 264 125Q254 123 246 124Q237 124 230 129Q222 134 210 134Z"/>
-    </symbol>
-  </svg>
-
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- =========================================================
-       STICKY HEADER
-       ========================================================= -->
+  <!-- Ambient Glassmorphism Orbs + Three.js WebGL 3D Canvas -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand-lockup" data-route="home" aria-label="Adrian Symon Home">
-        <span class="brand-mark">
-          <!-- GITHUB PAGES: Replace <svg> below with <img src="assets/logo.png" alt="Adrian Symon Logo" width="40" height="40"> if using a PNG -->
-          <svg aria-hidden="true" width="40" height="40"><use href="#adrian-logo"></use></svg>
-        </span>
-        <span class="brand-wordmark">
-          <span class="brand-name">ADRIAN SYMON</span>
-          <span class="brand-sub">Explore. Create. Evolve.</span>
-        </span>
+    <div class="container header-inner glass-nav">
+      <a href="index.html" class="brand-lockup" aria-label="Adrian Symon Home">
+        <img src="assets/logo-wordmark.png" alt="Adrian Symon" class="wordmark-img wordmark-light">
+        <img src="assets/logo-wordmark-dark.png" alt="Adrian Symon" class="wordmark-img wordmark-dark">
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
-          <li><a href="#home" class="nav-link active" data-route="home">Home</a></li>
-          <li><a href="#about" class="nav-link" data-route="about">About</a></li>
-          <li><a href="#brands" class="nav-link" data-route="brands">Brands &amp; Ventures</a></li>
-          <li><a href="#projects" class="nav-link" data-route="projects">Career &amp; Projects</a></li>
-          <li><a href="#photography" class="nav-link" data-route="photography">Photography &amp; Adventures</a></li>
-          <li><a href="#contact" class="nav-link" data-route="contact">Contact</a></li>
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="brands.html" class="nav-link">Brands &amp; Ventures</a></li>
+          <li><a href="projects.html" class="nav-link">Career &amp; Projects</a></li>
+          <li><a href="photography.html" class="nav-link">Photography &amp; Adventures</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle Light / Dark Mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+        <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" title="Switch Light / Dark Glassmorphism">
+          <span class="switch-track">
+            <span class="switch-thumb">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </span>
         </button>
 
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
@@ -1286,1108 +80,219 @@
       </div>
     </div>
   </header>
-
   <main id="main-content">
-
-    <!-- =========================================================
-         PAGE 1: HOME (#home)
-         ========================================================= -->
-    <div id="page-home" class="page-view active">
-      <section class="hero">
-        <div class="container hero-grid">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="glass-panel hero-panel">
           <div>
-            <p class="hero-roles">Analyst &middot; Explorer &middot; Creator &middot; Lifelong Learner</p>
+            <span class="eyebrow">Analyst &middot; Explorer &middot; Creator &middot; Lifelong Learner</span>
             <h1>Defined by Purpose. Driven by Possibility.</h1>
             <p class="hero-lead">
-              Welcome to the personal master brand of <strong>Adrian Symon Soco</strong> &mdash; a founder-led umbrella brand uniting business analytics, academic innovation, outdoor exploration, and visual storytelling.
+              A multidisciplinary personal portfolio built upon intelligence, exploration, creativity, and continuous growth &mdash; uniting business analytics, academic innovation, mountaineering, and visual storytelling.
             </p>
             <div class="hero-actions">
-              <a href="#brands" class="btn btn-primary" data-route="brands">Explore Brands &amp; Ventures</a>
-              <a href="#projects" class="btn btn-secondary" data-route="projects">View Career &amp; Projects</a>
+              <a href="brands.html" class="btn btn-primary">Explore Brands &amp; Ventures</a>
+              <a href="projects.html" class="btn btn-secondary">View Career &amp; Projects</a>
             </div>
-            <div class="hero-meta">
-              <div class="hero-meta-item">
-                <strong>Explore. Create. Evolve.</strong>
-                <span>Primary Tagline</span>
-              </div>
-              <div class="hero-meta-item">
-                <strong>Endorsed Brand Ecosystem</strong>
-                <span>Altitudian &middot; Acadestian &middot; Photography</span>
-              </div>
+            <div class="pillar-chips">
+              <span class="chip">Altitudian</span>
+              <span class="chip">Acadestian</span>
+              <span class="chip">Photography</span>
+              <span class="chip">Analytics &amp; BI</span>
             </div>
           </div>
 
-          <aside class="hero-card" aria-label="Brand Identity Card">
-            <div class="hero-logo-frame">
-              <!-- GITHUB PAGES: Replace <svg> below with <img src="assets/logo.png" alt="Adrian Symon Portrait Logo"> if using a PNG -->
-              <svg aria-hidden="true" width="188" height="188"><use href="#adrian-logo"></use></svg>
-            </div>
-            <p class="hero-card-name">ADRIAN SYMON</p>
-            <p class="hero-card-motto">&ldquo;Beyond the Heights, Toward a Greater Self.&rdquo;</p>
-            <div class="pillar-chips">
-              <span class="chip">Intelligence</span>
-              <span class="chip">Exploration</span>
-              <span class="chip">Creativity</span>
-              <span class="chip">Growth</span>
+          <aside class="hero-visual-hint" aria-label="Core Focus Overview">
+            <span class="eyebrow" style="margin-bottom: 0;">Core Pillars</span>
+            <p style="font-size: 0.92rem; color: var(--text-secondary);">
+              &ldquo;Beyond the Heights, Toward a Greater Self.&rdquo;
+            </p>
+            <div class="stat-row">
+              <div class="stat-box">
+                <strong>Intelligence</strong>
+                <span>Analytics &amp; BI</span>
+              </div>
+              <div class="stat-box">
+                <strong>Exploration</strong>
+                <span>Mountains &amp; Trails</span>
+              </div>
+              <div class="stat-box">
+                <strong>Creativity</strong>
+                <span>Design &amp; Photo</span>
+              </div>
+              <div class="stat-box">
+                <strong>Growth</strong>
+                <span>Lifelong Learning</span>
+              </div>
             </div>
           </aside>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Featured Ecosystem: Altitudian & Acadestian -->
-      <section class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Featured Ecosystem</span>
-            <h2 class="section-title">Flagship Brands &amp; Platforms</h2>
-            <p class="section-lead">
-              Under an endorsed brand architecture, each venture maintains its own distinct identity while carrying the discipline and craft of Adrian Symon.
-            </p>
-          </div>
-
-          <div class="grid-2">
-            <article class="card card-featured brand-altitudian">
-              <span class="brand-badge live">Live Site &middot; Outdoor &amp; Adventure</span>
-              <h3>Altitudian</h3>
-              <p class="endorsement">Founded by Adrian Symon</p>
-              <p>
-                Dedicated to hiking, mountaineering, trail discovery, and outdoor digital applications. Built for explorers who seek elevation, resilience, and meaningful journeys in the wild.
-              </p>
-              <div class="card-footer">
-                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Altitudian &#8599;</a>
-                <span class="chip">adriansymon.github.io/altitudian</span>
-              </div>
-            </article>
-
-            <article class="card card-featured brand-acadestian">
-              <span class="brand-badge live">Live Site &middot; Education &amp; Learning</span>
-              <h3>Acadestian</h3>
-              <p class="endorsement">Created by Adrian Symon</p>
-              <p>
-                An intellectual hub for academic resources, educational web applications, and structured lifelong learning tools designed to make complex ideas clearer and more accessible.
-              </p>
-              <div class="card-footer">
-                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Acadestian &#8599;</a>
-                <span class="chip">adriansymon.github.io/acadestian</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Four Core Pillars -->
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Core Pillars</span>
-            <h2 class="section-title">What Anchors Every Endeavor</h2>
-            <p class="section-lead">
-              Pursuing excellence through knowledge, exploration, and purposeful creation.
-            </p>
-          </div>
-
-          <div class="grid-4">
-            <div class="card">
-              <span class="eyebrow">01</span>
-              <h3>Intelligence</h3>
-              <p>Data, business analytics, strategic thinking, and structured problem-solving.</p>
-            </div>
-            <div class="card">
-              <span class="eyebrow">02</span>
-              <h3>Exploration</h3>
-              <p>Adventure, mountains, discovery, and embracing personal challenges beyond comfort zones.</p>
-            </div>
-            <div class="card">
-              <span class="eyebrow">03</span>
-              <h3>Creativity</h3>
-              <p>Photography, minimalist design, web technology, and intentional digital experiences.</p>
-            </div>
-            <div class="card">
-              <span class="eyebrow">04</span>
-              <h3>Growth</h3>
-              <p>Education, discipline, continuous self-development, and lifelong learning.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Selected Work Preview -->
-      <section class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Selected Work</span>
-            <h2 class="section-title">Across Analytics, Photography &amp; Trails</h2>
-            <p class="section-lead">
-              Explore the other branches of the portfolio &mdash; each built with clean, easy-to-update cards.
-            </p>
-          </div>
-
-          <div class="grid-3">
-            <article class="card">
-              <span class="placeholder-tag">Swap With Featured Project</span>
-              <h3>Professional Analytics &amp; BI</h3>
-              <p>Dashboards, automated reporting workflows, and business intelligence solutions translating raw data into clear decisions.</p>
-              <div class="card-footer">
-                <a href="#projects" class="btn btn-secondary btn-sm" data-route="projects">View Projects &rarr;</a>
-              </div>
-            </article>
-
-            <article class="card">
-              <span class="placeholder-tag">Swap With Featured Photo</span>
-              <h3>Adrian Soco Photography</h3>
-              <p>Portraits, mountain landscapes, and visual storytelling capturing quiet clarity and authentic moments.</p>
-              <div class="card-footer">
-                <a href="#photography" class="btn btn-secondary btn-sm" data-route="photography">View Gallery &rarr;</a>
-              </div>
-            </article>
-
-            <article class="card">
-              <span class="placeholder-tag">Swap With Latest Milestone</span>
-              <h3>About &amp; Philosophy</h3>
-              <p>Learn more about the personal story, academic background, and long-term vision guiding Adrian Symon.</p>
-              <div class="card-footer">
-                <a href="#about" class="btn btn-secondary btn-sm" data-route="about">Read My Story &rarr;</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Signature Navy CTA Band -->
-      <section class="section">
-        <div class="container">
-          <div class="quote-band">
-            <blockquote>&ldquo;Beyond the Heights, Toward a Greater Self.&rdquo;</blockquote>
-            <p>Interested in collaborating on analytics, digital products, creative projects, or future ventures?</p>
-            <div style="margin-top: 1.5rem;">
-              <a href="#contact" class="btn btn-primary" data-route="contact">Start a Conversation</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PAGE 2: ABOUT (#about)
-         ========================================================= -->
-    <div id="page-about" class="page-view">
-      <section class="page-hero">
-        <div class="container">
-          <span class="eyebrow">About Me</span>
-          <h1>The Analyst &amp; The Explorer</h1>
-          <p>
-            Pursuing excellence through knowledge, exploration, and purposeful creation.
+    <!-- Flagship Brands: Altitudian & Acadestian -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Flagship Brands</span>
+          <h2 class="section-title">Altitudian &amp; Acadestian</h2>
+          <p class="section-lead">
+            Independent platforms with their own distinct identities, united under an endorsed brand architecture.
           </p>
         </div>
-      </section>
 
-      <section class="section">
-        <div class="container grid-2" style="align-items: start;">
-          <div>
-            <span class="eyebrow">Official Brand Statement</span>
-            <h2 class="section-title">Purposeful Creation Across Disciplines</h2>
-            <p class="section-lead" style="margin-bottom: 1.15rem;">
-              Adrian Symon is a multidisciplinary personal brand built upon intelligence, exploration, creativity, and continuous growth. It serves as the central identity behind a growing ecosystem of professional endeavors, digital innovations, academic initiatives, outdoor adventures, and creative pursuits.
+        <div class="grid-2">
+          <!-- Altitudian Card -->
+          <article class="card brand-featured brand-altitudian">
+            <div class="brand-card-top">
+              <div class="brand-logo-box">
+                <img src="assets/logo-altitudian.png" alt="Altitudian Logo">
+              </div>
+              <span class="brand-badge live">Live Site &middot; Outdoor</span>
+            </div>
+            <h3>Altitudian</h3>
+            <p class="endorsement">Founded by Adrian Symon</p>
+            <p>
+              Hiking, mountaineering, trail discovery, and outdoor digital applications built for explorers who seek elevation and resilience.
             </p>
-            <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
-              Guided by discipline, curiosity, and purpose, Adrian Symon represents a lifelong commitment to discovering possibilities, creating meaningful experiences, and becoming a greater version of oneself.
+            <div class="card-footer">
+              <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Altitudian &#8599;</a>
+              <span class="chip">adriansymon.github.io/altitudian</span>
+            </div>
+          </article>
+
+          <!-- Acadestian Card -->
+          <article class="card brand-featured brand-acadestian">
+            <div class="brand-card-top">
+              <div class="brand-logo-box">
+                <img src="assets/logo-acadestian.png" alt="Acadestian Logo">
+              </div>
+              <span class="brand-badge live">Live Site &middot; EdTech</span>
+            </div>
+            <h3>Acadestian</h3>
+            <p class="endorsement">Created by Adrian Symon</p>
+            <p>
+              Academic resources, educational web applications, and structured learning tools designed to make focus and research effortless.
             </p>
-
-            <!-- EDIT: Replace this placeholder bio with your personal story -->
-            <div class="card" style="margin-top: 1.5rem;">
-              <span class="placeholder-tag">Edit Personal Bio Here</span>
-              <h3>A Little More About Adrian Symon Soco</h3>
-              <p style="margin-bottom: 0;">
-                [Placeholder: Add 2&ndash;3 sentences about your background, your current professional focus in analytics and business intelligence, what inspired you to launch Altitudian and Acadestian, and what drives your next chapter.]
-              </p>
+            <div class="card-footer">
+              <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Acadestian &#8599;</a>
+              <span class="chip">adriansymon.github.io/acadestian</span>
             </div>
-          </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <div class="card">
-            <div class="media-slot" style="aspect-ratio: 4 / 4;">
-              <!-- GITHUB PAGES: Add <img src="assets/profile.jpg" alt="Portrait of Adrian Symon Soco"> inside this container -->
-              <div class="media-fallback">
-                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.5rem; opacity: 0.7;">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-                <strong>Profile Portrait Slot</strong>
-                <span>Drop your photo into:</span>
-                <code>assets/profile.jpg</code>
-              </div>
+    <!-- Selected Work Previews -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Across the Portfolio</span>
+          <h2 class="section-title">Analytics, Photography &amp; Story</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="placeholder-tag">Featured Project Slot</span>
+            <h3>Professional Analytics &amp; BI</h3>
+            <p>Dashboards, operational reporting workflows, and business intelligence solutions translating complex data into clear action.</p>
+            <div class="card-footer">
+              <a href="projects.html" class="btn btn-secondary btn-sm">View Projects &rarr;</a>
             </div>
-            <h3>Adrian Symon Soco</h3>
-            <p class="endorsement">Founder &middot; Analyst &middot; Explorer &middot; Creator</p>
-            <div class="pillar-chips" style="justify-content: flex-start;">
-              <span class="chip">Explore. Create. Evolve.</span>
-              <span class="chip">Defined by Purpose</span>
+          </article>
+
+          <article class="card">
+            <span class="placeholder-tag">Featured Gallery Slot</span>
+            <h3>Adrian Soco Photography</h3>
+            <p>Mountain landscapes, seas of clouds, portraits, and visual storytelling captured across trails and everyday life.</p>
+            <div class="card-footer">
+              <a href="photography.html" class="btn btn-secondary btn-sm">Open Gallery &rarr;</a>
             </div>
-          </div>
-        </div>
-      </section>
+          </article>
 
-      <!-- Academic Journey & Credentials -->
-      <section class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Education &amp; Growth</span>
-            <h2 class="section-title">Academic Journey &amp; Credentials</h2>
-            <p class="section-lead">Swap these placeholder cards with your degrees, honors, and continuing education milestones.</p>
-          </div>
-
-          <div class="timeline">
-            <article class="timeline-item">
-              <span class="placeholder-tag">Placeholder: Degree / Program</span>
-              <p class="timeline-date">YYYY &ndash; YYYY</p>
-              <h3>[Your Degree or Graduate Program]</h3>
-              <p style="color: var(--text-secondary); margin-top: 0.35rem;">
-                [University / Institution Name] &mdash; Highlight key focus areas, research, thesis, or academic distinctions.
-              </p>
-            </article>
-
-            <article class="timeline-item">
-              <span class="placeholder-tag">Placeholder: Certification / Specialization</span>
-              <p class="timeline-date">YYYY</p>
-              <h3>[Business Intelligence / Analytics Certification]</h3>
-              <p style="color: var(--text-secondary); margin-top: 0.35rem;">
-                [Issuing Organization] &mdash; Add relevant certifications in data analytics, SQL, Power BI, Python, or project leadership.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PAGE 3: BRANDS & VENTURES (#brands)
-         ========================================================= -->
-    <div id="page-brands" class="page-view">
-      <section class="page-hero">
-        <div class="container">
-          <span class="eyebrow">Endorsed Brand Architecture</span>
-          <h1>Brands &amp; Ventures</h1>
-          <p>
-            Adrian Symon serves as the parent identity while each individual brand maintains its own personality, purpose, and visual craft.
-          </p>
-        </div>
-      </section>
-
-      <!-- Visual Brand Architecture Tree -->
-      <section class="section">
-        <div class="container">
-          <div class="arch-tree">
-            <div class="arch-parent">
-              <strong>ADRIAN SYMON</strong>
-              <span>Personal Master Brand &amp; Founder Identity</span>
+          <article class="card">
+            <span class="placeholder-tag">Personal Story</span>
+            <h3>About &amp; Philosophy</h3>
+            <p>Explore the personal story, illustrated portrait identity, and academic journey behind the brand.</p>
+            <div class="card-footer">
+              <a href="about.html" class="btn btn-secondary btn-sm">Read About Me &rarr;</a>
             </div>
-            <div class="arch-children">
-              <div class="arch-node">
-                <strong>Altitudian</strong>
-                <span>Outdoor &amp; Mountaineering</span>
-              </div>
-              <div class="arch-node">
-                <strong>Acadestian</strong>
-                <span>Academic &amp; EdTech</span>
-              </div>
-              <div class="arch-node">
-                <strong>Adrian Soco Photography</strong>
-                <span>Visual Storytelling</span>
-              </div>
-              <div class="arch-node">
-                <strong>Professional Portfolio</strong>
-                <span>Analytics &amp; BI</span>
-              </div>
-              <div class="arch-node">
-                <strong>Future Ventures</strong>
-                <span>Expandable Lab</span>
-              </div>
-            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="glass-panel quote-band">
+          <blockquote>&ldquo;Beyond the Heights, Toward a Greater Self.&rdquo;</blockquote>
+          <p>Interested in collaborating on analytics, digital products, photography, or future ventures?</p>
+          <div style="margin-top: 1.5rem;">
+            <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
           </div>
         </div>
-      </section>
-
-      <!-- Detailed Brand Showcase Cards -->
-      <section class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Flagship Websites</span>
-            <h2 class="section-title">Live Platforms</h2>
-          </div>
-
-          <div class="grid-2" style="margin-bottom: 2.5rem;">
-            <article class="card card-featured brand-altitudian">
-              <div class="media-slot">
-                <!-- GITHUB PAGES: Add <img src="assets/altitudian-preview.jpg" alt="Altitudian Website Preview"> inside this container -->
-                <div class="media-fallback">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.45rem; opacity: 0.7;">
-                    <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
-                  </svg>
-                  <strong>Altitudian Preview Image (Optional)</strong>
-                  <span>Drop a screenshot into:</span>
-                  <code>assets/altitudian-preview.jpg</code>
-                </div>
-              </div>
-              <span class="brand-badge live">Adventurous &middot; Live on GitHub Pages</span>
-              <h3>Altitudian</h3>
-              <p class="endorsement">Altitudian &mdash; Founded by Adrian Symon</p>
-              <p>
-                Hiking, mountaineering, exploration, and outdoor web applications built for those who measure growth in elevation and resilience.
-              </p>
-              <div class="card-footer">
-                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Altitudian &#8599;</a>
-                <span class="chip">Outdoor &amp; Exploration</span>
-              </div>
-            </article>
-
-            <article class="card card-featured brand-acadestian">
-              <div class="media-slot">
-                <!-- GITHUB PAGES: Add <img src="assets/acadestian-preview.jpg" alt="Acadestian Website Preview"> inside this container -->
-                <div class="media-fallback">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.45rem; opacity: 0.7;">
-                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-                  </svg>
-                  <strong>Acadestian Preview Image (Optional)</strong>
-                  <span>Drop a screenshot into:</span>
-                  <code>assets/acadestian-preview.jpg</code>
-                </div>
-              </div>
-              <span class="brand-badge live">Intellectual &middot; Live on GitHub Pages</span>
-              <h3>Acadestian</h3>
-              <p class="endorsement">Acadestian &mdash; Created by Adrian Symon</p>
-              <p>
-                Academic resources, educational web applications, and structured learning companions supporting clarity, discipline, and curiosity.
-              </p>
-              <div class="card-footer">
-                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Acadestian &#8599;</a>
-                <span class="chip">Education &amp; Learning</span>
-              </div>
-            </article>
-          </div>
-
-          <div class="section-header">
-            <span class="eyebrow">Integrated &amp; Upcoming</span>
-            <h2 class="section-title">Creative, Professional &amp; Future Initiatives</h2>
-          </div>
-
-          <div class="grid-3">
-            <article class="card">
-              <span class="brand-badge">Creative</span>
-              <h3>Adrian Soco Photography</h3>
-              <p class="endorsement">By Adrian Symon</p>
-              <p>Portrait, landscape, and visual storytelling curated from expeditions and everyday moments.</p>
-              <div class="card-footer">
-                <a href="#photography" class="btn btn-secondary btn-sm" data-route="photography">Open Gallery &rarr;</a>
-              </div>
-            </article>
-
-            <article class="card">
-              <span class="brand-badge">Professional</span>
-              <h3>Professional Portfolio</h3>
-              <p class="endorsement">Analytics &amp; Digital Solutions</p>
-              <p>Business analytics, reporting systems, BI dashboards, and purposeful digital tools.</p>
-              <div class="card-footer">
-                <a href="#projects" class="btn btn-secondary btn-sm" data-route="projects">View Work &rarr;</a>
-              </div>
-            </article>
-
-            <article class="card">
-              <span class="placeholder-tag">Expandable Slot</span>
-              <h3>Future Ventures</h3>
-              <p class="endorsement">In Exploration &mdash; By Adrian Symon</p>
-              <p>Reserved space for upcoming applications, independent products, and multidisciplinary collaborations.</p>
-              <div class="card-footer">
-                <a href="#contact" class="btn btn-secondary btn-sm" data-route="contact">Pitch an Idea &rarr;</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PAGE 4: CAREER & PROJECTS (#projects)
-         ========================================================= -->
-    <div id="page-projects" class="page-view">
-      <section class="page-hero">
-        <div class="container">
-          <span class="eyebrow">Career &amp; Projects</span>
-          <h1>Analytics, Applications &amp; Experience</h1>
-          <p>
-            Turning complex data and ideas into structured digital solutions. Replace the placeholder cards below with your live case studies and career highlights.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Projects &amp; Applications</span>
-            <h2 class="section-title">Selected Digital Work</h2>
-          </div>
-
-          <!-- Working Vanilla JS Category Filter Bar -->
-          <div class="filter-bar" role="group" aria-label="Filter projects by category">
-            <button class="filter-btn active" type="button" data-filter="all">All Projects</button>
-            <button class="filter-btn" type="button" data-filter="analytics">Analytics &amp; BI</button>
-            <button class="filter-btn" type="button" data-filter="webapp">Web Applications</button>
-            <button class="filter-btn" type="button" data-filter="tools">Dashboards &amp; Tools</button>
-          </div>
-
-          <div class="grid-3">
-            <article class="card project-card" data-category="analytics">
-              <span class="placeholder-tag">Placeholder Project 01</span>
-              <h3>[Executive KPI &amp; Revenue Dashboard]</h3>
-              <p>
-                [Describe the business problem, tools used (e.g., Power BI, SQL, Excel), and the measurable outcome or time saved.]
-              </p>
-              <div class="pillar-chips" style="justify-content: flex-start; margin-bottom: 1rem;">
-                <span class="chip">Power BI</span>
-                <span class="chip">SQL</span>
-                <span class="chip">Reporting</span>
-              </div>
-              <div class="card-footer">
-                <a href="#contact" class="btn btn-secondary btn-sm" data-route="contact">Request Demo</a>
-                <a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub &#8599;</a>
-              </div>
-            </article>
-
-            <article class="card project-card" data-category="webapp">
-              <span class="brand-badge live">Live Venture</span>
-              <h3>Altitudian Web Platform</h3>
-              <p>
-                Outdoor exploration and mountaineering web platform built as part of the Adrian Symon brand ecosystem.
-              </p>
-              <div class="pillar-chips" style="justify-content: flex-start; margin-bottom: 1rem;">
-                <span class="chip">HTML / CSS / JS</span>
-                <span class="chip">GitHub Pages</span>
-              </div>
-              <div class="card-footer">
-                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site &#8599;</a>
-              </div>
-            </article>
-
-            <article class="card project-card" data-category="webapp">
-              <span class="brand-badge live">Live Venture</span>
-              <h3>Acadestian Learning Platform</h3>
-              <p>
-                Academic resource hub and educational web application designed to support structured study and lifelong learning.
-              </p>
-              <div class="pillar-chips" style="justify-content: flex-start; margin-bottom: 1rem;">
-                <span class="chip">Web App</span>
-                <span class="chip">EdTech</span>
-              </div>
-              <div class="card-footer">
-                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Site &#8599;</a>
-              </div>
-            </article>
-
-            <article class="card project-card" data-category="tools">
-              <span class="placeholder-tag">Placeholder Project 04</span>
-              <h3>[Automated Reporting Workflow]</h3>
-              <p>
-                [Describe how you automated recurring reports, cleaned datasets, or built a lightweight internal utility for stakeholders.]
-              </p>
-              <div class="pillar-chips" style="justify-content: flex-start; margin-bottom: 1rem;">
-                <span class="chip">Python</span>
-                <span class="chip">Automation</span>
-              </div>
-              <div class="card-footer">
-                <a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub &#8599;</a>
-              </div>
-            </article>
-
-            <article class="card project-card" data-category="analytics">
-              <span class="placeholder-tag">Placeholder Project 05</span>
-              <h3>[Operational Performance Analysis]</h3>
-              <p>
-                [Summarize a forecasting model, cohort breakdown, or strategic recommendation that improved decision-making.]
-              </p>
-              <div class="pillar-chips" style="justify-content: flex-start; margin-bottom: 1rem;">
-                <span class="chip">Analytics</span>
-                <span class="chip">Strategy</span>
-              </div>
-              <div class="card-footer">
-                <a href="#contact" class="btn btn-secondary btn-sm" data-route="contact">Case Study</a>
-              </div>
-            </article>
-
-            <article class="card project-card" data-category="tools">
-              <span class="placeholder-tag">Placeholder Project 06</span>
-              <h3>[Interactive Utility / Micro-App]</h3>
-              <p>
-                [Use this slot for a future GitHub repo, calculator, tracker, or experimental front-end build.]
-              </p>
-              <div class="pillar-chips" style="justify-content: flex-start; margin-bottom: 1rem;">
-                <span class="chip">JavaScript</span>
-                <span class="chip">UI Design</span>
-              </div>
-              <div class="card-footer">
-                <span class="chip">Coming Soon</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Career Experience Timeline -->
-      <section class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Professional Career</span>
-            <h2 class="section-title">Experience &amp; Core Competencies</h2>
-            <p class="section-lead">Swap in your actual titles, organizations, and measurable achievements.</p>
-          </div>
-
-          <div class="timeline">
-            <article class="timeline-item">
-              <span class="placeholder-tag">Placeholder Role 01</span>
-              <p class="timeline-date">YYYY &ndash; Present</p>
-              <h3>[Current Role &mdash; e.g., Business Intelligence / Data Analyst]</h3>
-              <p style="color: var(--text-secondary); margin-top: 0.4rem;">
-                [Company Name] &mdash; Summarize your primary scope: executive dashboards, data modeling, cross-functional insights, and process optimization.
-              </p>
-            </article>
-
-            <article class="timeline-item">
-              <span class="placeholder-tag">Placeholder Role 02</span>
-              <p class="timeline-date">YYYY &ndash; YYYY</p>
-              <h3>[Previous Role Title]</h3>
-              <p style="color: var(--text-secondary); margin-top: 0.4rem;">
-                [Company Name] &mdash; Add 2&ndash;3 concrete accomplishments or systems you built and improved.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PAGE 5: PHOTOGRAPHY & ADVENTURES (#photography)
-         ========================================================= -->
-    <div id="page-photography" class="page-view">
-      <section class="page-hero">
-        <div class="container">
-          <span class="eyebrow">Photography &amp; Adventures</span>
-          <h1>Frames, Summits &amp; Stories</h1>
-          <p>
-            Visual storytelling through <strong>Adrian Soco Photography</strong> and outdoor milestones documented alongside <strong>Altitudian</strong>.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Adrian Soco Photography</span>
-            <h2 class="section-title">Selected Photographic Works</h2>
-            <p class="section-lead">
-              Drop your images into the <code>assets/</code> folder using the filenames below. Click any card to inspect it in the lightbox.
-            </p>
-          </div>
-
-          <div class="grid-3">
-            <article class="card gallery-card" data-title="[Photo Title 01 — Summit Dawn]" data-caption="[Location, Date · Brief story behind the frame]" data-file="assets/photo-1.jpg">
-              <div class="media-slot">
-                <!-- GITHUB PAGES: Add <img src="assets/photo-1.jpg" alt="Photography work 1"> inside this container -->
-                <div class="media-fallback">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.4rem; opacity: 0.7;">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                  <strong>Photo Slot 01</strong>
-                  <code>assets/photo-1.jpg</code>
-                </div>
-              </div>
-              <div class="gallery-meta">
-                <h3>[Photo Title 01]</h3>
-                <p>[Landscape &middot; Location]</p>
-              </div>
-            </article>
-
-            <article class="card gallery-card" data-title="[Photo Title 02 — Ridge Line]" data-caption="[Location, Date · Brief story behind the frame]" data-file="assets/photo-2.jpg">
-              <div class="media-slot">
-                <!-- GITHUB PAGES: Add <img src="assets/photo-2.jpg" alt="Photography work 2"> inside this container -->
-                <div class="media-fallback">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.4rem; opacity: 0.7;">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                  <strong>Photo Slot 02</strong>
-                  <code>assets/photo-2.jpg</code>
-                </div>
-              </div>
-              <div class="gallery-meta">
-                <h3>[Photo Title 02]</h3>
-                <p>[Expedition &middot; Location]</p>
-              </div>
-            </article>
-
-            <article class="card gallery-card" data-title="[Photo Title 03 — Quiet Portrait]" data-caption="[Location, Date · Brief story behind the frame]" data-file="assets/photo-3.jpg">
-              <div class="media-slot">
-                <!-- GITHUB PAGES: Add <img src="assets/photo-3.jpg" alt="Photography work 3"> inside this container -->
-                <div class="media-fallback">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.4rem; opacity: 0.7;">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                  <strong>Photo Slot 03</strong>
-                  <code>assets/photo-3.jpg</code>
-                </div>
-              </div>
-              <div class="gallery-meta">
-                <h3>[Photo Title 03]</h3>
-                <p>[Portrait &middot; Location]</p>
-              </div>
-            </article>
-
-            <article class="card gallery-card" data-title="[Photo Title 04 — Above the Clouds]" data-caption="[Location, Date · Brief story behind the frame]" data-file="assets/photo-4.jpg">
-              <div class="media-slot">
-                <!-- GITHUB PAGES: Add <img src="assets/photo-4.jpg" alt="Photography work 4"> inside this container -->
-                <div class="media-fallback">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.4rem; opacity: 0.7;">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                  <strong>Photo Slot 04</strong>
-                  <code>assets/photo-4.jpg</code>
-                </div>
-              </div>
-              <div class="gallery-meta">
-                <h3>[Photo Title 04]</h3>
-                <p>[Mountain &middot; Location]</p>
-              </div>
-            </article>
-
-            <article class="card gallery-card" data-title="[Photo Title 05 — Street &amp; Geometry]" data-caption="[Location, Date · Brief story behind the frame]" data-file="assets/photo-5.jpg">
-              <div class="media-slot">
-                <!-- GITHUB PAGES: Add <img src="assets/photo-5.jpg" alt="Photography work 5"> inside this container -->
-                <div class="media-fallback">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.4rem; opacity: 0.7;">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                  <strong>Photo Slot 05</strong>
-                  <code>assets/photo-5.jpg</code>
-                </div>
-              </div>
-              <div class="gallery-meta">
-                <h3>[Photo Title 05]</h3>
-                <p>[Visual Story &middot; Location]</p>
-              </div>
-            </article>
-
-            <article class="card gallery-card" data-title="[Photo Title 06 — Trail Horizon]" data-caption="[Location, Date · Brief story behind the frame]" data-file="assets/photo-6.jpg">
-              <div class="media-slot">
-                <!-- GITHUB PAGES: Add <img src="assets/photo-6.jpg" alt="Photography work 6"> inside this container -->
-                <div class="media-fallback">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 0.4rem; opacity: 0.7;">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                  <strong>Photo Slot 06</strong>
-                  <code>assets/photo-6.jpg</code>
-                </div>
-              </div>
-              <div class="gallery-meta">
-                <h3>[Photo Title 06]</h3>
-                <p>[Nature &middot; Location]</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Hiking Milestones -->
-      <section class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Adventures &amp; Expeditions</span>
-            <h2 class="section-title">Hiking Milestones</h2>
-            <p class="section-lead">
-              Key summits and trails logged under the personal brand. For full outdoor guides and apps, visit Altitudian.
-            </p>
-          </div>
-
-          <div class="grid-3" style="margin-bottom: 2.5rem;">
-            <article class="card">
-              <span class="placeholder-tag">Milestone 01</span>
-              <h3>[Mountain / Trail Name]</h3>
-              <p class="endorsement">[Elevation e.g., 2,922 MASL &middot; Month YYYY]</p>
-              <p>[Short reflection on the climb, trail conditions, or personal takeaway from this expedition.]</p>
-            </article>
-
-            <article class="card">
-              <span class="placeholder-tag">Milestone 02</span>
-              <h3>[Mountain / Trail Name]</h3>
-              <p class="endorsement">[Elevation &middot; Month YYYY]</p>
-              <p>[Short reflection on the climb, trail conditions, or personal takeaway from this expedition.]</p>
-            </article>
-
-            <article class="card">
-              <span class="placeholder-tag">Milestone 03</span>
-              <h3>[Mountain / Trail Name]</h3>
-              <p class="endorsement">[Elevation &middot; Month YYYY]</p>
-              <p>[Short reflection on the climb, trail conditions, or personal takeaway from this expedition.]</p>
-            </article>
-          </div>
-
-          <div class="quote-band">
-            <blockquote>Explore Full Outdoor Projects on Altitudian</blockquote>
-            <p>Discover trail logs, mountaineering resources, and outdoor web tools created under the Altitudian brand.</p>
-            <div style="margin-top: 1.5rem;">
-              <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Altitudian &#8599;</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- =========================================================
-         PAGE 6: CONTACT (#contact)
-         ========================================================= -->
-    <div id="page-contact" class="page-view">
-      <section class="page-hero">
-        <div class="container">
-          <span class="eyebrow">Contact</span>
-          <h1>Let&rsquo;s Build Something Meaningful</h1>
-          <p>
-            Open to professional inquiries, analytics &amp; BI collaborations, creative projects, and conversations around Altitudian and Acadestian.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container grid-2" style="align-items: start;">
-          <!-- Direct Channels -->
-          <div class="card">
-            <span class="eyebrow">Direct Channels</span>
-            <h2 class="section-title" style="font-size: 1.65rem;">Reach Out Directly</h2>
-            <p>Update the placeholder links below with your preferred email address and social profiles.</p>
-
-            <div style="display: flex; flex-direction: column; gap: 0.95rem; margin-top: 0.5rem;">
-              <div>
-                <strong style="display: block; font-size: 0.84rem; color: var(--text-muted);">Email</strong>
-                <!-- EDIT: Replace with your real email address -->
-                <a href="mailto:hello@adriansymon.com" style="font-weight: 600;">[your.email@example.com]</a>
-              </div>
-              <div>
-                <strong style="display: block; font-size: 0.84rem; color: var(--text-muted);">GitHub</strong>
-                <a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer" style="font-weight: 600;">github.com/adriansymon &#8599;</a>
-              </div>
-              <div>
-                <strong style="display: block; font-size: 0.84rem; color: var(--text-muted);">LinkedIn</strong>
-                <!-- EDIT: Replace with your LinkedIn URL -->
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style="font-weight: 600;">[linkedin.com/in/your-profile] &#8599;</a>
-              </div>
-              <div>
-                <strong style="display: block; font-size: 0.84rem; color: var(--text-muted);">Ecosystem</strong>
-                <div class="pillar-chips" style="justify-content: flex-start; margin-top: 0.35rem;">
-                  <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="chip">Altitudian &#8599;</a>
-                  <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="chip">Acadestian &#8599;</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Inquiry Form -->
-          <div class="card">
-            <span class="eyebrow">Send a Message</span>
-            <h2 class="section-title" style="font-size: 1.65rem;">Inquiry Form</h2>
-            <!--
-              FORMSPREE SETUP FOR GITHUB PAGES:
-              1. Create a free form at https://formspree.io
-              2. Replace action="#" below with action="https://formspree.io/f/YOUR_FORM_ID"
-            -->
-            <form id="contact-form" action="#" method="POST">
-              <div class="form-group">
-                <label for="name">Full Name</label>
-                <input class="form-control" type="text" id="name" name="name" placeholder="Your name" required>
-              </div>
-              <div class="form-group">
-                <label for="email">Email Address</label>
-                <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required>
-              </div>
-              <div class="form-group">
-                <label for="topic">Inquiry Topic</label>
-                <select class="form-control" id="topic" name="topic">
-                  <option value="Professional / Analytics">Professional / Analytics</option>
-                  <option value="Altitudian / Outdoor">Altitudian / Outdoor</option>
-                  <option value="Acadestian / Education">Acadestian / Education</option>
-                  <option value="Photography">Photography</option>
-                  <option value="General Collaboration">General Collaboration</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea class="form-control" id="message" name="message" placeholder="Tell me about your project or inquiry..." required></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Send Message</button>
-              <p class="form-status" id="form-status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </section>
-    </div>
-
+      </div>
+    </section>
   </main>
-
-  <!-- Photography Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="lightbox-content">
-      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
-      <div class="lightbox-frame" id="lightbox-frame"></div>
-      <h3 id="lightbox-title" style="margin-bottom: 0.35rem;"></h3>
-      <p id="lightbox-caption" style="color: var(--text-secondary); font-size: 0.92rem;"></p>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#home" class="brand-lockup" data-route="home">
-          <span class="brand-mark">
-            <!-- GITHUB PAGES: Replace <svg> below with <img src="assets/logo.png" alt="Adrian Symon Logo" width="38" height="38"> if using a PNG -->
-            <svg aria-hidden="true" width="38" height="38"><use href="#adrian-logo"></use></svg>
-          </span>
-          <span class="brand-wordmark">
-            <span class="brand-name">ADRIAN SYMON</span>
-            <span class="brand-sub">Beyond the Heights, Toward a Greater Self.</span>
-          </span>
-        </a>
-        <p class="footer-statement">
-          A multidisciplinary personal brand built upon intelligence, exploration, creativity, and continuous growth.
-        </p>
-      </div>
+    <div class="container">
+      <div class="glass-panel footer-panel">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="brand-lockup" aria-label="Adrian Symon Home">
+              <img src="assets/logo-wordmark.png" alt="Adrian Symon" class="wordmark-img wordmark-light">
+              <img src="assets/logo-wordmark-dark.png" alt="Adrian Symon" class="wordmark-img wordmark-dark">
+            </a>
+            <p class="footer-statement">
+              A multidisciplinary personal brand built upon intelligence, exploration, creativity, and continuous growth.
+            </p>
+          </div>
 
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="#home" data-route="home">Home</a></li>
-          <li><a href="#about" data-route="about">About Me</a></li>
-          <li><a href="#brands" data-route="brands">Brands &amp; Ventures</a></li>
-          <li><a href="#projects" data-route="projects">Career &amp; Projects</a></li>
-          <li><a href="#photography" data-route="photography">Photography &amp; Adventures</a></li>
-          <li><a href="#contact" data-route="contact">Contact</a></li>
-        </ul>
-      </div>
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Me</a></li>
+              <li><a href="brands.html">Brands &amp; Ventures</a></li>
+              <li><a href="projects.html">Career &amp; Projects</a></li>
+              <li><a href="photography.html">Photography &amp; Adventures</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
 
-      <div class="footer-col">
-        <h4>Ecosystem</h4>
-        <ul>
-          <li><a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer">Altitudian &#8599;</a></li>
-          <li><a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer">Acadestian &#8599;</a></li>
-          <li><a href="#photography" data-route="photography">Adrian Soco Photography</a></li>
-          <li><a href="#projects" data-route="projects">Professional Portfolio</a></li>
-        </ul>
-      </div>
+          <div class="footer-col">
+            <h4>Ecosystem</h4>
+            <ul>
+              <li><a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer">Altitudian &#8599;</a></li>
+              <li><a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer">Acadestian &#8599;</a></li>
+              <li><a href="photography.html">Adrian Soco Photography</a></li>
+              <li><a href="projects.html">Professional Portfolio</a></li>
+            </ul>
+          </div>
 
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
-          <!-- EDIT: Replace with your LinkedIn URL -->
-          <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn (Update Link) &#8599;</a></li>
-          <li><a href="#contact" data-route="contact">Send an Inquiry</a></li>
-        </ul>
-      </div>
-    </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+              <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn (Update Link) &#8599;</a></li>
+              <li><a href="contact.html">Send an Inquiry</a></li>
+            </ul>
+          </div>
+        </div>
 
-    <div class="container footer-bottom">
-      <p>&copy; <span id="current-year">2026</span> Adrian Symon Soco. All rights reserved.</p>
-      <p class="footer-motto">Defined by Purpose. Driven by Possibility.</p>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2026</span> Adrian Symon Soco. All rights reserved.</p>
+          <p class="footer-motto">Defined by Purpose. Driven by Possibility.</p>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <!-- =========================================================
-       VANILLA JAVASCRIPT: ROUTING, THEME, FILTERS, LIGHTBOX
-       ========================================================= -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Dynamic Copyright Year
-      const yearEl = document.getElementById('current-year');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-      }
-
-      // 2. Client-Side Hash Routing (#home, #about, #brands, #projects, #photography, #contact)
-      const validRoutes = ['home', 'about', 'brands', 'projects', 'photography', 'contact'];
-      const pageViews = document.querySelectorAll('.page-view');
-      const navLinks = document.querySelectorAll('.nav-link');
-      const menuToggle = document.getElementById('menu-toggle');
-      const siteNav = document.getElementById('site-nav');
-
-      function navigateTo(route, updateHash = true) {
-        const target = validRoutes.includes(route) ? route : 'home';
-
-        pageViews.forEach((view) => {
-          view.classList.toggle('active', view.id === `page-${target}`);
-        });
-
-        navLinks.forEach((link) => {
-          const isMatch = link.getAttribute('data-route') === target;
-          link.classList.toggle('active', isMatch);
-          if (isMatch) {
-            link.setAttribute('aria-current', 'page');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-
-        // Close mobile menu after navigation
-        if (siteNav && siteNav.classList.contains('open')) {
-          siteNav.classList.remove('open');
-          if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
-        }
-
-        if (updateHash && window.location.hash !== `#${target}`) {
-          try {
-            history.pushState(null, '', `#${target}`);
-          } catch (e) {
-            window.location.hash = `#${target}`;
-          }
-        }
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      // Bind all internal route links
-      document.querySelectorAll('[data-route]').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          const route = el.getAttribute('data-route');
-          navigateTo(route, true);
-        });
-      });
-
-      // Handle browser back/forward buttons
-      window.addEventListener('hashchange', () => {
-        const hashRoute = window.location.hash.replace('#', '');
-        navigateTo(hashRoute || 'home', false);
-      });
-
-      // Initialize from current URL hash
-      const initialRoute = window.location.hash.replace('#', '') || 'home';
-      navigateTo(initialRoute, false);
-
-      // 3. Light / Dark Mode Toggle with localStorage persistence
-      const themeToggle = document.getElementById('theme-toggle');
-      if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-          const current = document.documentElement.getAttribute('data-theme') || 'light';
-          const next = current === 'light' ? 'dark' : 'light';
-          document.documentElement.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('as-theme', next);
-          } catch (e) {
-            // Safe fallback if storage is restricted
-          }
-        });
-      }
-
-      // 4. Mobile Navigation Drawer
-      if (menuToggle && siteNav) {
-        menuToggle.addEventListener('click', () => {
-          const isOpen = siteNav.classList.toggle('open');
-          menuToggle.setAttribute('aria-expanded', String(isOpen));
-        });
-      }
-
-      // 5. Project Category Filtering (#projects)
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const projectCards = document.querySelectorAll('.project-card');
-      if (filterBtns.length && projectCards.length) {
-        filterBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            filterBtns.forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            const category = btn.getAttribute('data-filter');
-
-            projectCards.forEach((card) => {
-              const cardCat = card.getAttribute('data-category');
-              if (category === 'all' || cardCat === category) {
-                card.classList.remove('hidden');
-              } else {
-                card.classList.add('hidden');
-              }
-            });
-          });
-        });
-      }
-
-      // 6. Photography Lightbox (#photography)
-      const lightbox = document.getElementById('lightbox');
-      const lightboxFrame = document.getElementById('lightbox-frame');
-      const lightboxTitle = document.getElementById('lightbox-title');
-      const lightboxCaption = document.getElementById('lightbox-caption');
-      const lightboxClose = document.getElementById('lightbox-close');
-      const galleryCards = document.querySelectorAll('.gallery-card');
-
-      if (lightbox && lightboxFrame && galleryCards.length) {
-        galleryCards.forEach((card) => {
-          card.addEventListener('click', () => {
-            const img = card.querySelector('img');
-            const title = card.getAttribute('data-title') || '';
-            const caption = card.getAttribute('data-caption') || '';
-            const fileHint = card.getAttribute('data-file') || 'assets/photo.jpg';
-
-            lightboxFrame.innerHTML = '';
-            if (img && img.getAttribute('src') && img.complete && img.naturalWidth > 0) {
-              const previewImg = document.createElement('img');
-              previewImg.src = img.src;
-              previewImg.alt = title;
-              previewImg.className = 'lightbox-img';
-              lightboxFrame.appendChild(previewImg);
-            } else {
-              lightboxFrame.innerHTML =
-                '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:0.7;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>' +
-                '<strong>Photo Preview Slot</strong>' +
-                '<span>Drop your image into the repository at:</span>' +
-                '<code>' + fileHint + '</code>';
-            }
-
-            lightboxTitle.textContent = title;
-            lightboxCaption.textContent = caption;
-            lightbox.classList.add('open');
-          });
-        });
-
-        const closeLightbox = () => lightbox.classList.remove('open');
-        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', (e) => {
-          if (e.target === lightbox) closeLightbox();
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-            closeLightbox();
-          }
-        });
-      }
-
-      // 7. Contact Form Interactive Feedback (#contact)
-      const contactForm = document.getElementById('contact-form');
-      const formStatus = document.getElementById('form-status');
-      if (contactForm && formStatus) {
-        contactForm.addEventListener('submit', (e) => {
-          const action = contactForm.getAttribute('action') || '';
-          if (!action || action === '#') {
-            e.preventDefault();
-            const sender = document.getElementById('name').value.trim() || 'there';
-            formStatus.textContent = `Thanks, ${sender}! Your message preview was captured. Connect a Formspree endpoint in the form action attribute to receive live emails on GitHub Pages.`;
-            formStatus.classList.add('visible');
-            contactForm.reset();
-          }
-        });
-      }
-    });
-  </script>
+  <!-- Three.js WebGL 3D Library (CDN, zero build step) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
