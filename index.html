@@ -37,65 +37,67 @@
       --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
 
       --navy: #234560;
-      --navy-deep: #112638;
+      --navy-deep: #0E1F30;
       --alpine-teal: #176B70;
       --alpine-teal-bright: #2AA6AC;
       --slate: #526678;
 
       /* Light Editorial Tokens */
       --bg-primary: #FFFFFF;
-      --bg-secondary: #F4F7FA;
+      --surface: #FFFFFF;
+      --bg-secondary: #F7F9FB;
       --bg-hover: #EDF2F7;
-      --text-primary: #112638;
+      --text-primary: #0E1F30;
       --text-secondary: #3E5468;
       --text-muted: #526678;
-      --border: rgba(17, 38, 56, 0.14);
-      --border-strong: rgba(17, 38, 56, 0.28);
+      --border: rgba(14, 31, 48, 0.14);
+      --border-strong: rgba(14, 31, 48, 0.28);
 
-      --btn-bg: #112638;
+      --btn-bg: #0E1F30;
       --btn-text: #FFFFFF;
       --btn-hover: #234560;
 
       /* Subtle Glass ONLY on Floating Navbar & Modal Backdrop */
-      --nav-glass: rgba(255, 255, 255, 0.82);
-      --nav-border: rgba(17, 38, 56, 0.12);
-      --modal-backdrop: rgba(11, 22, 34, 0.55);
+      --nav-glass: rgba(255, 255, 255, 0.84);
+      --nav-border: rgba(14, 31, 48, 0.12);
+      --modal-backdrop: rgba(9, 19, 30, 0.58);
 
       /* Light Hero Alpine-Mist Gradient */
-      --hero-bg: linear-gradient(180deg, #EDF2F7 0%, #F4F8FB 52%, #FAFCFE 100%);
-      --hero-text: #112638;
+      --hero-bg: linear-gradient(180deg, #EDF2F7 0%, #F4F7FA 52%, #F8FAFC 100%);
+      --hero-text: #0E1F30;
       --hero-muted: #526678;
-      --hero-scrim: linear-gradient(180deg, rgba(237, 242, 247, 0.22) 0%, rgba(244, 248, 251, 0.0) 48%, rgba(250, 252, 254, 0.86) 100%);
+      --hero-scrim: linear-gradient(180deg, rgba(237, 242, 247, 0.20) 0%, rgba(244, 247, 250, 0.0) 48%, rgba(248, 250, 252, 0.88) 100%);
 
-      --max-width: 1280px;
+      --max-width: 1240px;
       --radius-sm: 6px;
       --radius-md: 10px;
       --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="dark"] {
-      --bg-primary: #0B1622;
-      --bg-secondary: #102030;
-      --bg-hover: #15293D;
-      --text-primary: #F5F7FA;
+      --bg-primary: #09131E;
+      --surface: #0E1C2B;
+      --bg-secondary: #0E1C2B;
+      --bg-hover: #14263A;
+      --text-primary: #F4F7FA;
       --text-secondary: #C2D0DE;
-      --text-muted: #96AABF;
-      --border: rgba(245, 247, 250, 0.14);
-      --border-strong: rgba(245, 247, 250, 0.28);
+      --text-muted: #92A6BA;
+      --border: rgba(244, 247, 250, 0.14);
+      --border-strong: rgba(244, 247, 250, 0.28);
 
-      --btn-bg: #F5F7FA;
-      --btn-text: #0B1622;
+      --btn-bg: #F4F7FA;
+      --btn-text: #09131E;
       --btn-hover: #DCE5EE;
 
-      --nav-glass: rgba(11, 22, 34, 0.82);
-      --nav-border: rgba(245, 247, 250, 0.14);
-      --modal-backdrop: rgba(5, 11, 18, 0.72);
+      --nav-glass: rgba(9, 19, 30, 0.82);
+      --nav-border: rgba(244, 247, 250, 0.14);
+      --modal-backdrop: rgba(4, 10, 16, 0.74);
 
       /* Dark Hero Midnight-Navy Alpine Gradient */
-      --hero-bg: linear-gradient(180deg, #081421 0%, #0C1C2E 54%, #102438 100%);
-      --hero-text: #F5F7FA;
-      --hero-muted: #96AABF;
-      --hero-scrim: linear-gradient(180deg, rgba(8, 20, 33, 0.25) 0%, rgba(12, 28, 46, 0.0) 48%, rgba(11, 22, 34, 0.84) 100%);
+      --hero-bg: linear-gradient(180deg, #060F19 0%, #0A1928 54%, #0E2133 100%);
+      --hero-text: #F4F7FA;
+      --hero-muted: #92A6BA;
+      --hero-scrim: linear-gradient(180deg, rgba(6, 15, 25, 0.24) 0%, rgba(10, 25, 40, 0.0) 48%, rgba(9, 19, 30, 0.86) 100%);
     }
 
     /* Reset & Base */
@@ -123,7 +125,7 @@
     h1, h2, h3, h4 {
       font-family: var(--font-display);
       color: var(--text-primary);
-      letter-spacing: -0.025em;
+      letter-spacing: -0.035em;
       line-height: 1.08;
     }
 
@@ -136,7 +138,7 @@
       width: 100%;
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 1.75rem;
     }
 
     .skip-link {
@@ -152,25 +154,29 @@
     .skip-link:focus { top: 1rem; }
 
     /* =========================================================
-       STREAMLINED 5-LINK FLOATING STICKY NAVBAR
+       STREAMLINED 5-LINK FLOATING NAVBAR (ALIGNED TO CONTAINER)
        ========================================================= */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 200;
       padding: 0.75rem 0;
-      background: var(--nav-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--nav-border);
-      transition: background-color var(--transition), border-color var(--transition);
+      pointer-events: none;
     }
 
-    .header-inner {
+    .nav-shell {
+      pointer-events: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1.25rem;
+      padding: 0.65rem 1.25rem;
+      background: var(--nav-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--nav-border);
+      border-radius: var(--radius-md);
+      transition: background-color var(--transition), border-color var(--transition);
     }
 
     .brand-lockup {
@@ -180,7 +186,7 @@
     }
 
     .brand-logo-img {
-      height: 34px;
+      height: 32px;
       width: auto;
       object-fit: contain;
     }
@@ -194,15 +200,15 @@
     .nav-list {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.25rem;
     }
 
     .nav-link {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 0.5rem 0.85rem;
+      padding: 0.48rem 0.85rem;
       border-radius: 999px;
       color: var(--text-muted);
       transition: color var(--transition), background-color var(--transition);
@@ -217,7 +223,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     /* Smooth Sliding Light/Dark Toggle Pill */
@@ -230,7 +236,7 @@
     }
 
     .switch-track {
-      width: 54px;
+      width: 52px;
       height: 28px;
       border-radius: 999px;
       background: var(--bg-secondary);
@@ -255,9 +261,9 @@
     }
 
     [data-theme="dark"] .switch-thumb {
-      transform: translateX(26px);
-      background: #F5F7FA;
-      color: #0B1622;
+      transform: translateX(24px);
+      background: #F4F7FA;
+      color: #09131E;
     }
 
     .switch-thumb svg { width: 13px; height: 13px; }
@@ -299,7 +305,7 @@
       gap: 0.4rem;
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 0.68rem 1.25rem;
+      padding: 0.66rem 1.2rem;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
@@ -336,7 +342,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       padding-bottom: 0.2rem;
       border-bottom: 1.5px solid currentColor;
@@ -350,12 +356,12 @@
 
     .eyebrow {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
     /* =========================================================
@@ -364,6 +370,7 @@
     .hero-stage {
       position: relative;
       min-height: 92vh;
+      margin-top: -78px;
       width: 100%;
       background: var(--hero-bg);
       color: var(--hero-text);
@@ -395,35 +402,60 @@
     .hero-overlay {
       position: relative;
       z-index: 3;
-      padding-top: 12rem;
-      padding-bottom: 2.75rem;
-    }
-
-    .hero-micro-caption {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--hero-muted);
-      margin-bottom: 1rem;
+      padding-top: 16rem;
+      padding-bottom: 2.25rem;
     }
 
     .hero-display-stack {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 6.8vw, 6.2rem);
+      font-size: clamp(2.4rem, 6.2vw, 5.4rem);
       font-weight: 800;
-      line-height: 0.94;
+      line-height: 0.98;
       letter-spacing: -0.04em;
       text-transform: uppercase;
       color: var(--hero-text);
+      margin-bottom: 1.5rem;
     }
 
     .hero-display-stack span {
       display: block;
     }
 
+    .hero-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .hero-roles {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hero-muted);
+    }
+
+    .hero-scroll-cue {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--hero-text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: opacity var(--transition);
+    }
+
+    .hero-scroll-cue:hover { opacity: 0.7; }
+
     /* =========================================================
-       HOME SECTION 2: EXPANDING INLINE STATEMENT
+       HOME SECTION A: EXPANDING INLINE STATEMENT
        ========================================================= */
     .statement-section {
       padding: 6rem 0 5.5rem;
@@ -432,23 +464,22 @@
     }
 
     .statement-wrap {
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       text-align: center;
     }
 
     .statement-headline {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 4.7vw, 4.1rem);
+      font-size: clamp(1.9rem, 4.6vw, 4rem);
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.035em;
       text-transform: uppercase;
       color: var(--text-primary);
-      margin-bottom: 2rem;
+      margin-bottom: 1.85rem;
     }
 
-    /* Corner-Bracketed Expanding Micro-Tags */
     .inline-bracket-tag {
       display: inline-flex;
       align-items: center;
@@ -456,7 +487,7 @@
       vertical-align: middle;
       position: relative;
       font-family: var(--font-body);
-      font-size: clamp(0.62rem, 0.85vw, 0.74rem);
+      font-size: clamp(0.62rem, 0.84vw, 0.74rem);
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -512,12 +543,12 @@
     .statement-copy {
       max-width: 600px;
       margin: 0 auto 1.75rem;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-secondary);
     }
 
     /* =========================================================
-       HOME SECTION 3: 3-COLUMN FLAGSHIP BRANDS SHOWCASE
+       HOME SECTION B: BALANCED 3-COLUMN FLAGSHIP VENTURES
        ========================================================= */
     .flagship-section {
       padding: 5.5rem 0;
@@ -530,44 +561,44 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 1.5rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
       flex-wrap: wrap;
     }
 
     .section-display-title {
-      font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      font-size: clamp(1.85rem, 3.6vw, 3rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
       text-transform: uppercase;
     }
 
     .flagship-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
     }
 
     .flagship-card {
-      background: var(--bg-primary);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       padding: 1.75rem;
       display: flex;
       flex-direction: column;
-      transition: border-color var(--transition), transform var(--transition);
+      transition: background-color var(--transition);
     }
 
     .flagship-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
+      background: var(--bg-hover);
     }
 
-    /* Uniform Presentation Stage for All 3 Flagship Logos */
     .brand-logo-stage {
       background: #FFFFFF;
-      border: 1px solid rgba(17, 38, 56, 0.12);
+      border: 1px solid rgba(14, 31, 48, 0.12);
       border-radius: var(--radius-sm);
-      height: 112px;
+      height: 108px;
       padding: 1rem 1.25rem;
       margin-bottom: 1.25rem;
       display: flex;
@@ -577,7 +608,7 @@
     }
 
     .brand-logo-stage img.flagship-logo-img {
-      max-height: 76px;
+      max-height: 74px;
       width: auto;
       object-fit: contain;
     }
@@ -590,7 +621,7 @@
     }
 
     .photo-brand-lockup img {
-      height: 72px;
+      height: 70px;
       width: auto;
       object-fit: contain;
       flex-shrink: 0;
@@ -600,32 +631,32 @@
       display: flex;
       flex-direction: column;
       text-align: left;
-      color: #112638;
+      color: #0E1F30;
       line-height: 1.08;
     }
 
     .photo-brand-text strong {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #112638;
+      letter-spacing: -0.025em;
+      color: #0E1F30;
     }
 
     .photo-brand-text span {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #526678;
-      margin-top: 0.2rem;
+      margin-top: 0.22rem;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -634,7 +665,7 @@
       border: 1px solid var(--border);
       color: var(--text-muted);
       width: fit-content;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .status-pill.live {
@@ -661,10 +692,10 @@
     }
 
     .flagship-card h3 {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
       font-weight: 700;
       text-transform: uppercase;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.22rem;
     }
 
     .endorsement-line {
@@ -675,9 +706,9 @@
     }
 
     .flagship-card p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.35rem;
     }
 
     .flagship-actions {
@@ -686,12 +717,13 @@
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
     /* =========================================================
-       HOME SECTION 4: 4-COL HOVER-REVEAL STRIP + TIGHT SWISS GRID
+       HOME SECTION C: SELECTED [ ECOSYSTEM ] INDEX
+       4-Column Hover-Reveal Category Strip with Monochrome Logos
        ========================================================= */
     .index-section {
       padding: 5.5rem 0 6rem;
@@ -704,27 +736,26 @@
     }
 
     .index-title {
-      font-size: clamp(2rem, 4.4vw, 3.7rem);
+      font-size: clamp(2rem, 4.4vw, 3.6rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       text-transform: uppercase;
     }
 
-    /* 4-Column Hover-Reveal Category Strip */
     .category-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.9rem;
-      margin-bottom: 2.75rem;
+      margin-bottom: 2.5rem;
     }
 
     .cat-card {
       position: relative;
-      height: 168px;
+      height: 172px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      background: var(--bg-primary);
-      padding: 1.2rem;
+      background: var(--surface);
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -738,34 +769,54 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 0.36s ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(1.05);
+      transition: opacity 0.34s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 1;
     }
 
-    /* Themed Editorial Backdrops */
+    /* Per-Brand Signature Dot-Matrix Gradients (Both Light & Dark Modes) */
     .cat-card[data-cat="all"] .cat-card-bg {
-      background: linear-gradient(135deg, #0B1622 0%, #1C3852 60%, #234560 100%);
+      background: linear-gradient(135deg, #0D1F30 0%, #15354A 52%, #175C63 100%);
     }
 
     .cat-card[data-cat="altitudian"] .cat-card-bg {
-      background: linear-gradient(145deg, #0E1F2F 0%, #1F3C54 55%, #55748F 100%);
+      background: linear-gradient(135deg, #0F1E2E 0%, #192D40 50%, #4E6D87 100%);
     }
 
     .cat-card[data-cat="acadestian"] .cat-card-bg {
-      background: linear-gradient(145deg, #092427 0%, #176B70 60%, #2AA6AC 100%);
+      background: linear-gradient(135deg, #0B2A2D 0%, #144D52 50%, #176B70 100%);
     }
 
     .cat-card[data-cat="photography"] .cat-card-bg {
-      background: linear-gradient(145deg, #12171D 0%, #2C3742 58%, #596978 100%);
+      background: linear-gradient(135deg, #0B1622 0%, #1A2B3C 52%, #475B6E 100%);
     }
 
-    .cat-card-contour {
+    .cat-card-dots {
       position: absolute;
       inset: 0;
-      opacity: 0.16;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1px, transparent 1px);
+      opacity: 0.18;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.82) 1px, transparent 1px);
       background-size: 16px 16px;
+    }
+
+    /* Top-Right Hover/Active Monochrome White Logo */
+    .cat-card-logo {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.15rem;
+      z-index: 2;
+      height: 44px;
+      width: auto;
+      max-width: 112px;
+      object-fit: contain;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cat-card-logo.mono-white {
+      filter: brightness(0) invert(1);
     }
 
     .cat-card:hover .cat-card-bg,
@@ -774,9 +825,15 @@
       transform: scale(1);
     }
 
+    .cat-card:hover .cat-card-logo,
+    .cat-card.active .cat-card-logo {
+      opacity: 0.92;
+      transform: translateY(0);
+    }
+
     .cat-card:hover,
     .cat-card.active {
-      border-color: var(--navy-deep);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .cat-card-bottom {
@@ -791,28 +848,40 @@
 
     .cat-card-title {
       font-family: var(--font-display);
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text-primary);
       transition: color var(--transition);
     }
 
-    .cat-card-count {
-      font-size: 0.76rem;
+    .cat-card-sub {
+      font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 0.18rem;
       transition: color var(--transition);
     }
 
+    /* Directional Corner Icons: ↗ at rest, → on hover, × when active */
     .cat-card-icon {
-      font-size: 1.1rem;
-      font-weight: 500;
+      font-size: 1rem;
+      font-weight: 600;
       color: var(--text-primary);
       line-height: 1;
-      transition: color var(--transition), transform var(--transition);
+      transition: color var(--transition);
     }
+
+    .cat-card-icon .ic-rest   { display: inline; }
+    .cat-card-icon .ic-hover  { display: none; }
+    .cat-card-icon .ic-active { display: none; }
+
+    .cat-card:hover:not(.active) .cat-card-icon .ic-rest  { display: none; }
+    .cat-card:hover:not(.active) .cat-card-icon .ic-hover { display: inline; }
+
+    .cat-card.active .cat-card-icon .ic-rest   { display: none; }
+    .cat-card.active .cat-card-icon .ic-hover  { display: none; }
+    .cat-card.active .cat-card-icon .ic-active { display: inline; }
 
     .cat-card:hover .cat-card-title,
     .cat-card.active .cat-card-title,
@@ -821,16 +890,14 @@
       color: #FFFFFF;
     }
 
-    .cat-card:hover .cat-card-count,
-    .cat-card.active .cat-card-count {
+    .cat-card:hover .cat-card-sub,
+    .cat-card.active .cat-card-sub {
       color: rgba(255, 255, 255, 0.78);
     }
 
-    .cat-card.active .cat-card-icon {
-      transform: rotate(45deg);
-    }
-
-    /* Tighter 4-Column Architectural Swiss Hairline Grid */
+    /* =========================================================
+       HOME SECTION D: TIGHT 4-COLUMN SWISS HAIRLINE GRID
+       ========================================================= */
     .swiss-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -842,16 +909,17 @@
     .swiss-cell {
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      background: var(--bg-primary);
+      background: var(--surface);
       padding: 1.35rem;
-      min-height: 220px;
+      min-height: 210px;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
       transition: background-color var(--transition);
     }
 
     .swiss-cell:hover {
-      background: var(--bg-secondary);
+      background: var(--bg-hover);
     }
 
     .swiss-cell.hidden {
@@ -861,22 +929,18 @@
     .swiss-meta {
       font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
     }
 
-    .swiss-meta .meta-live {
-      color: var(--alpine-teal);
-    }
-
     .swiss-cell h3 {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: -0.015em;
@@ -884,26 +948,36 @@
     }
 
     .swiss-cell p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      line-height: 1.5;
+      line-height: 1.48;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
     }
 
-    .swiss-actions {
+    .swiss-inspect {
       margin-top: auto;
-      display: flex;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
+      gap: 0.3rem;
+      transition: gap var(--transition), color var(--transition);
+    }
+
+    .swiss-cell:hover .swiss-inspect {
+      gap: 0.55rem;
+      color: var(--alpine-teal);
     }
 
     /* =========================================================
-       SPLIT-VIEW DETAIL MODAL WITH 5-ROW EDITORIAL METADATA TABLE
+       SPLIT-VIEW DETAIL MODAL WITH 5-ROW METADATA TABLE
        ========================================================= */
     .detail-modal {
       position: fixed;
@@ -918,9 +992,7 @@
       padding: 1.5rem;
     }
 
-    .detail-modal.open {
-      display: flex;
-    }
+    .detail-modal.open { display: flex; }
 
     .detail-modal-card {
       background: var(--bg-primary);
@@ -932,7 +1004,7 @@
       overflow-y: auto;
       position: relative;
       display: grid;
-      grid-template-columns: 0.95fr 1.15fr;
+      grid-template-columns: 0.92fr 1.18fr;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
     }
 
@@ -955,9 +1027,7 @@
       transition: background-color var(--transition);
     }
 
-    .modal-close-btn:hover {
-      background: var(--bg-secondary);
-    }
+    .modal-close-btn:hover { background: var(--bg-secondary); }
 
     .modal-left {
       background: var(--bg-secondary);
@@ -971,47 +1041,28 @@
 
     .modal-preview-stage {
       background: #FFFFFF;
-      border: 1px solid rgba(17, 38, 56, 0.12);
+      border: 1px solid rgba(14, 31, 48, 0.12);
       border-radius: var(--radius-sm);
-      min-height: 280px;
+      min-height: 290px;
       padding: 2rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      gap: 1.15rem;
+    }
+
+    .modal-preview-stage.editorial-card-stage {
+      background: linear-gradient(135deg, #0D1F30 0%, #17364F 55%, #176B70 100%);
+      color: #FFFFFF;
+      border-color: transparent;
     }
 
     .modal-preview-stage img.modal-brand-img {
-      max-height: 110px;
+      max-height: 108px;
       width: auto;
       object-fit: contain;
-    }
-
-    .modal-placeholder-box {
-      width: 100%;
-      min-height: 220px;
-      border: 1px dashed rgba(17, 38, 56, 0.28);
-      border-radius: var(--radius-sm);
-      background: #F4F7FA;
-      color: #526678;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      gap: 0.4rem;
-    }
-
-    .modal-placeholder-box strong {
-      color: #112638;
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .modal-placeholder-box span {
-      font-size: 0.8rem;
     }
 
     .modal-right {
@@ -1024,16 +1075,15 @@
       font-size: clamp(1.45rem, 2.5vw, 1.95rem);
       font-weight: 800;
       text-transform: uppercase;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
     .modal-desc {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--text-secondary);
       margin-bottom: 1.5rem;
     }
 
-    /* 5-Row Editorial Metadata Table */
     .spec-table {
       width: 100%;
       border-collapse: collapse;
@@ -1041,9 +1091,7 @@
       margin-bottom: 1.75rem;
     }
 
-    .spec-table tr {
-      border-bottom: 1px solid var(--border);
-    }
+    .spec-table tr { border-bottom: 1px solid var(--border); }
 
     .spec-table th,
     .spec-table td {
@@ -1054,7 +1102,7 @@
     }
 
     .spec-table th {
-      width: 36%;
+      width: 34%;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1075,7 +1123,7 @@
     .modal-cta-row {
       margin-top: auto;
       display: flex;
-      gap: 0.75rem;
+      gap: 0.7rem;
       flex-wrap: wrap;
     }
 
@@ -1083,58 +1131,76 @@
        INNER VIEWS (ABOUT, BRANDS, CAREER & PROJECTS, CONTACT)
        ========================================================= */
     .editorial-banner {
-      padding: 4rem 0 3rem;
+      padding: 3.75rem 0 2.75rem;
       border-bottom: 1px solid var(--border);
       background: var(--bg-primary);
     }
 
     .editorial-banner h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
       font-weight: 800;
       text-transform: uppercase;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .editorial-banner p {
       max-width: 660px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-secondary);
     }
 
     .section-block {
-      padding: 4.5rem 0;
+      padding: 4.25rem 0;
       border-bottom: 1px solid var(--border);
     }
 
-    .section-block:last-child {
-      border-bottom: none;
-    }
+    .section-block:last-child { border-bottom: none; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+
+    .pillar-cell {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem;
+    }
+
+    .pillar-cell h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .pillar-cell p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
 
     .hairline-card {
-      background: var(--bg-primary);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 1.85rem;
+      padding: 1.8rem;
       display: flex;
       flex-direction: column;
     }
 
     .hairline-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       text-transform: uppercase;
       margin-bottom: 0.5rem;
     }
 
     .hairline-card p {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--text-secondary);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
     }
 
-    /* Clean Personal Photo Slot on About Page (NOT illustrated portrait) */
+    /* Clean Personal Photo Slot on About Page */
     .personal-photo-slot {
       width: 100%;
       aspect-ratio: 4 / 5;
@@ -1149,22 +1215,20 @@
       padding: 2rem;
       margin-bottom: 1.25rem;
       color: var(--text-muted);
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .personal-photo-slot strong {
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-primary);
     }
 
-    .personal-photo-slot span {
-      font-size: 0.82rem;
-    }
+    .personal-photo-slot span { font-size: 0.8rem; }
 
-    /* Endorsed Brand Architecture Diagram */
+    /* Endorsed Brand Architecture Tree */
     .arch-box {
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -1173,12 +1237,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.75rem;
+      gap: 1.65rem;
     }
 
     .arch-parent-pill {
       background: #FFFFFF;
-      border: 1px solid rgba(17, 38, 56, 0.14);
+      border: 1px solid rgba(14, 31, 48, 0.14);
       border-radius: var(--radius-sm);
       padding: 1rem 2rem;
       display: flex;
@@ -1189,7 +1253,7 @@
 
     .arch-parent-pill img { height: 34px; width: auto; }
     .arch-parent-pill span {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -1204,7 +1268,7 @@
     }
 
     .arch-node {
-      background: var(--bg-primary);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 1rem;
@@ -1214,38 +1278,33 @@
     .arch-node strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.22rem;
     }
 
-    .arch-node span {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
+    .arch-node span { font-size: 0.74rem; color: var(--text-muted); }
 
     /* Swiss Hairline Timeline */
-    .hairline-timeline {
-      border-top: 1px solid var(--border);
-    }
+    .hairline-timeline { border-top: 1px solid var(--border); }
 
     .timeline-row {
       display: grid;
       grid-template-columns: 200px 1fr;
       gap: 1.5rem;
-      padding: 1.5rem 0;
+      padding: 1.45rem 0;
       border-bottom: 1px solid var(--border);
     }
 
     .timeline-date {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
-    /* Filter Pills (Career & Projects) */
+    /* Filter Bar (Career & Projects) */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1254,7 +1313,7 @@
     }
 
     .filter-pill {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -1274,11 +1333,11 @@
       border-color: var(--btn-bg);
     }
 
-    /* Contact Form */
-    .form-group { margin-bottom: 1.1rem; }
+    /* Contact Form & Minimalist Swiss Accordion FAQ */
+    .form-group { margin-bottom: 1.05rem; }
     .form-group label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -1297,13 +1356,53 @@
       color: var(--text-primary);
     }
 
-    .form-control:focus {
-      outline: none;
-      border-color: var(--navy);
-    }
-
+    .form-control:focus { outline: none; border-color: var(--navy); }
     textarea.form-control { min-height: 130px; resize: vertical; }
     .form-status { margin-top: 0.85rem; font-size: 0.86rem; color: var(--alpine-teal); font-weight: 600; }
+
+    .faq-list { border-top: 1px solid var(--border); }
+
+    .faq-item { border-bottom: 1px solid var(--border); }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.25rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .faq-icon {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      transition: transform var(--transition);
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease;
+    }
+
+    .faq-item.open .faq-body { max-height: 240px; }
+
+    .faq-body p {
+      padding-bottom: 1.25rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
 
     /* =========================================================
        SWISS-HAIRLINE FOOTER
@@ -1311,7 +1410,7 @@
     .site-footer {
       background: var(--bg-secondary);
       border-top: 1px solid var(--border);
-      padding: 3.75rem 0 2.25rem;
+      padding: 3.5rem 0 2.25rem;
     }
 
     .footer-grid {
@@ -1323,17 +1422,17 @@
     }
 
     .footer-statement {
-      margin-top: 0.9rem;
+      margin-top: 0.85rem;
       font-size: 0.86rem;
       color: var(--text-muted);
       max-width: 320px;
     }
 
     .footer-col h4 {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .footer-col ul { display: flex; flex-direction: column; gap: 0.45rem; }
@@ -1357,7 +1456,8 @@
     @media (max-width: 1024px) {
       .flagship-grid { grid-template-columns: 1fr; }
       .category-strip,
-      .swiss-grid { grid-template-columns: repeat(2, 1fr); }
+      .swiss-grid,
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .arch-children { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -1376,12 +1476,13 @@
 
       .site-nav {
         position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
+        top: calc(100% + 0.5rem);
+        left: 1.75rem;
+        right: 1.75rem;
         background: var(--bg-primary);
-        border-bottom: 1px solid var(--border);
-        padding: 1rem 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.85rem;
         display: none;
       }
 
@@ -1393,8 +1494,9 @@
       .container { padding: 0 1.25rem; }
       .category-strip,
       .swiss-grid,
+      .grid-4,
       .arch-children { grid-template-columns: 1fr; }
-      .brand-logo-img { height: 28px; }
+      .brand-logo-img { height: 26px; }
     }
   </style>
 </head>
@@ -1402,52 +1504,54 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- =========================================================
-       STREAMLINED 5-LINK FLOATING NAVBAR
+       STREAMLINED 5-LINK FLOATING NAVBAR (ALIGNED TO CONTAINER)
        ========================================================= -->
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand-lockup" data-route="home" aria-label="Adrian Symon Home">
-        <img class="brand-logo-img logo-light-variant" data-logo="wordmark-light" alt="Adrian Symon">
-        <img class="brand-logo-img logo-dark-variant" data-logo="wordmark-dark" alt="Adrian Symon">
-      </a>
+    <div class="container">
+      <div class="nav-shell">
+        <a href="#home" class="brand-lockup" data-route="home" aria-label="Adrian Symon Home">
+          <img class="brand-logo-img logo-light-variant" data-logo="wordmark-light" alt="Adrian Symon">
+          <img class="brand-logo-img logo-dark-variant" data-logo="wordmark-dark" alt="Adrian Symon">
+        </a>
 
-      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link active" data-route="home" aria-current="page">Home</a></li>
-          <li><a href="#about" class="nav-link" data-route="about">About</a></li>
-          <li><a href="#brands" class="nav-link" data-route="brands">Brands</a></li>
-          <li><a href="#projects" class="nav-link" data-route="projects">Career &amp; Projects</a></li>
-          <li><a href="#contact" class="nav-link" data-route="contact">Contact</a></li>
-        </ul>
-      </nav>
+        <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link active" data-route="home" aria-current="page">Home</a></li>
+            <li><a href="#about" class="nav-link" data-route="about">About</a></li>
+            <li><a href="#brands" class="nav-link" data-route="brands">Brands</a></li>
+            <li><a href="#projects" class="nav-link" data-route="projects">Career &amp; Projects</a></li>
+            <li><a href="#contact" class="nav-link" data-route="contact">Contact</a></li>
+          </ul>
+        </nav>
 
-      <div class="header-actions">
-        <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" title="Toggle Light / Dark Mode">
-          <span class="switch-track">
-            <span class="switch-thumb">
-              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-              </svg>
-              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
+        <div class="header-actions">
+          <button class="theme-switch" id="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" title="Toggle Light / Dark Mode">
+            <span class="switch-track">
+              <span class="switch-thumb">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </span>
             </span>
-          </span>
-        </button>
+          </button>
 
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -1457,26 +1561,28 @@
     <!-- ==================== VIEW 1: HOME ==================== -->
     <div class="page-view active" id="page-home" data-page="home">
 
-      <!-- 1. Full-Bleed Three.js 3D Mountain Hero -->
+      <!-- Full-Bleed Three.js 3D Mountain Hero -->
       <section class="hero-stage" id="hero-stage">
         <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="container hero-overlay">
-          <p class="hero-micro-caption">Analyst &middot; Explorer &middot; Creator &middot; Lifelong Learner</p>
           <h1 class="hero-display-stack">
             <span>Defined by Purpose.</span>
             <span>Driven by Possibility.</span>
           </h1>
+          <div class="hero-bottom-bar">
+            <span class="hero-roles">Analyst &middot; Explorer &middot; Creator &middot; Lifelong Learner</span>
+            <span class="hero-scroll-cue" data-scroll-to="statement-section">Scroll to Explore &darr;</span>
+          </div>
         </div>
       </section>
 
-      <!-- 2. Expanding Inline Statement -->
+      <!-- Section A: Expanding Inline Statement -->
       <section class="statement-section" id="statement-section">
         <div class="container statement-wrap">
           <h2 class="statement-headline">
-            Building <span class="inline-bracket-tag" data-route="about" tabindex="0">About Me</span> Purposeful Systems,<br>
-            Exploring <span class="inline-bracket-tag" data-route="brands" tabindex="0">Brands</span> High Altitudes,<br>
-            And <span class="inline-bracket-tag" data-scroll-to="flagship-ventures" tabindex="0">Explore</span> Capturing Clarity.
+            Building Systems With <span class="inline-bracket-tag" data-route="about" tabindex="0">About Me</span><br>
+            Clarity &amp; <span class="inline-bracket-tag" data-route="brands" tabindex="0">Explore</span> Purpose
           </h2>
           <p class="statement-copy">
             Adrian Symon is a founder-led personal brand uniting business analytics, academic innovation, outdoor mountaineering, and visual storytelling under one disciplined creative standard.
@@ -1485,7 +1591,7 @@
         </div>
       </section>
 
-      <!-- 3. Balanced 3-Column Flagship Ventures Showcase -->
+      <!-- Section B: Balanced 3-Column Flagship Ventures Showcase -->
       <section class="flagship-section" id="flagship-ventures">
         <div class="container">
           <div class="section-head-row">
@@ -1502,13 +1608,13 @@
               <div class="brand-logo-stage">
                 <img class="flagship-logo-img" data-logo="altitudian" alt="Altitudian">
               </div>
-              <span class="status-pill live">Live</span>
+              <span class="status-pill live">Live Site</span>
               <h3>Altitudian</h3>
               <p class="endorsement-line">Founded by Adrian Symon</p>
               <p>Hiking, mountaineering, trail discovery, and outdoor web applications built for explorers who measure growth in elevation and resilience.</p>
               <div class="flagship-actions">
-                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Live &#8599;</a>
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="altitudian">Details</button>
+                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Altitudian &#8599;</a>
+                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="altitudian-wayfinder">Details</button>
               </div>
             </article>
 
@@ -1517,13 +1623,13 @@
               <div class="brand-logo-stage">
                 <img class="flagship-logo-img" data-logo="acadestian" alt="Acadestian">
               </div>
-              <span class="status-pill live">Live</span>
+              <span class="status-pill live">Live Site</span>
               <h3>Acadestian</h3>
               <p class="endorsement-line">Created by Adrian Symon</p>
               <p>Academic resources, educational web applications, and structured learning companions designed to bring clarity to study and research.</p>
               <div class="flagship-actions">
-                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Live &#8599;</a>
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="acadestian">Details</button>
+                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Acadestian &#8599;</a>
+                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="acadestian-trace">Details</button>
               </div>
             </article>
 
@@ -1543,143 +1649,148 @@
               <p class="endorsement-line">By Adrian Symon</p>
               <p>Portrait, mountain landscape, and visual storytelling capturing quiet clarity above the clouds and authentic human moments.</p>
               <div class="flagship-actions">
-                <button type="button" class="btn btn-primary btn-sm photo-site-trigger" data-item-id="photography-brand">Preview Details</button>
+                <button type="button" class="btn btn-primary btn-sm photo-site-trigger" data-item-id="photo-alpine">Preview Details</button>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 4. 4-Column Hover-Reveal Category Strip + Tight 4-Column Swiss Hairline Grid -->
+      <!-- Section C & D: SELECTED [ ECOSYSTEM ] INDEX + 4-Col Hover-Reveal Strip + Tight 4-Col Swiss Hairline Grid -->
       <section class="index-section" id="ecosystem-index">
         <div class="container">
           <div class="index-header">
             <h2 class="index-title">
-              Selected <span class="inline-bracket-tag" style="cursor:default;">Ecosystem</span> Index
+              Selected <span class="inline-bracket-tag in-view" style="cursor:default;">Ecosystem</span> Index
             </h2>
           </div>
 
           <!-- 4-Column Hover-Reveal Category Strip -->
           <div class="category-strip" role="tablist" aria-label="Filter Ecosystem Index">
+            <!-- 1. ALL (Logo-free, Navy-to-Teal dot-grid gradient) -->
             <button class="cat-card active" type="button" data-cat="all" role="tab" aria-selected="true">
-              <div class="cat-card-bg"><div class="cat-card-contour"></div></div>
+              <div class="cat-card-bg"><div class="cat-card-dots"></div></div>
               <div class="cat-card-bottom">
                 <div>
                   <div class="cat-card-title">All</div>
-                  <div class="cat-card-count">8 items</div>
+                  <div class="cat-card-sub">Complete Archive &middot; 8</div>
                 </div>
-                <span class="cat-card-icon">+</span>
+                <span class="cat-card-icon" aria-hidden="true">
+                  <span class="ic-rest">&#8599;</span>
+                  <span class="ic-hover">&rarr;</span>
+                  <span class="ic-active">&times;</span>
+                </span>
               </div>
             </button>
 
+            <!-- 2. ALTITUDIAN (Monochrome white Altitudian logo on hover/active) -->
             <button class="cat-card" type="button" data-cat="altitudian" role="tab" aria-selected="false">
-              <div class="cat-card-bg"><div class="cat-card-contour"></div></div>
+              <div class="cat-card-bg"><div class="cat-card-dots"></div></div>
+              <img class="cat-card-logo mono-white" data-logo="altitudian" alt="" aria-hidden="true">
               <div class="cat-card-bottom">
                 <div>
                   <div class="cat-card-title">Altitudian</div>
-                  <div class="cat-card-count">3 items</div>
+                  <div class="cat-card-sub">Outdoor &amp; Trails &middot; 3</div>
                 </div>
-                <span class="cat-card-icon">+</span>
+                <span class="cat-card-icon" aria-hidden="true">
+                  <span class="ic-rest">&#8599;</span>
+                  <span class="ic-hover">&rarr;</span>
+                  <span class="ic-active">&times;</span>
+                </span>
               </div>
             </button>
 
+            <!-- 3. ACADESTIAN (Monochrome white Acadestian logo on hover/active) -->
             <button class="cat-card" type="button" data-cat="acadestian" role="tab" aria-selected="false">
-              <div class="cat-card-bg"><div class="cat-card-contour"></div></div>
+              <div class="cat-card-bg"><div class="cat-card-dots"></div></div>
+              <img class="cat-card-logo mono-white" data-logo="acadestian" alt="" aria-hidden="true">
               <div class="cat-card-bottom">
                 <div>
                   <div class="cat-card-title">Acadestian</div>
-                  <div class="cat-card-count">2 items</div>
+                  <div class="cat-card-sub">Academic &amp; EdTech &middot; 2</div>
                 </div>
-                <span class="cat-card-icon">+</span>
+                <span class="cat-card-icon" aria-hidden="true">
+                  <span class="ic-rest">&#8599;</span>
+                  <span class="ic-hover">&rarr;</span>
+                  <span class="ic-active">&times;</span>
+                </span>
               </div>
             </button>
 
+            <!-- 4. PHOTOGRAPHY (Transparent monochrome white illustrated portrait on hover/active) -->
             <button class="cat-card" type="button" data-cat="photography" role="tab" aria-selected="false">
-              <div class="cat-card-bg"><div class="cat-card-contour"></div></div>
+              <div class="cat-card-bg"><div class="cat-card-dots"></div></div>
+              <img class="cat-card-logo" data-logo="portrait-white" alt="" aria-hidden="true">
               <div class="cat-card-bottom">
                 <div>
                   <div class="cat-card-title">Photography</div>
-                  <div class="cat-card-count">2 items</div>
+                  <div class="cat-card-sub">Visual Storytelling &middot; 2</div>
                 </div>
-                <span class="cat-card-icon">+</span>
+                <span class="cat-card-icon" aria-hidden="true">
+                  <span class="ic-rest">&#8599;</span>
+                  <span class="ic-hover">&rarr;</span>
+                  <span class="ic-active">&times;</span>
+                </span>
               </div>
             </button>
           </div>
 
-          <!-- Tight 4-Column Architectural Swiss Hairline Grid -->
+          <!-- Tight 4-Column Swiss Hairline Grid (8 Items Total) -->
           <div class="swiss-grid" id="home-swiss-grid">
-            <article class="swiss-cell" data-cat="altitudian">
-              <div class="swiss-meta"><span>Altitudian</span><span class="meta-live">Live</span></div>
-              <h3>Altitudian Web Platform</h3>
-              <p>Outdoor web application and trail directory built for mountaineering and high-altitude discovery.</p>
-              <div class="swiss-actions">
-                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live &#8599;</a>
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="altitudian">Details</button>
-              </div>
+            <article class="swiss-cell open-detail-btn" data-cat="altitudian" data-item-id="altitudian-wayfinder" tabindex="0">
+              <div class="swiss-meta"><span>01</span><span>Altitudian</span></div>
+              <h3>Altitudian &mdash; Wayfinder</h3>
+              <p>Interactive trail mapping and offline GPX companion built for alpine route planning.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell" data-cat="altitudian">
-              <div class="swiss-meta"><span>Altitudian</span><span>Placeholder</span></div>
-              <h3>Alpine Summit Milestone 01</h3>
-              <p>Documented climb log, elevation profile, and personal reflections from a major mountain expedition.</p>
-              <div class="swiss-actions">
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="summit-01">Details</button>
-              </div>
+            <article class="swiss-cell open-detail-btn" data-cat="altitudian" data-item-id="altitudian-waypoints" tabindex="0">
+              <div class="swiss-meta"><span>02</span><span>Altitudian</span></div>
+              <h3>Altitudian &mdash; Waypoints</h3>
+              <p>Personal mountaineering and hiking chronicle documenting peaks, ridges, and milestones.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell" data-cat="altitudian">
-              <div class="swiss-meta"><span>Altitudian</span><span>Placeholder</span></div>
-              <h3>Trail GPX &amp; Elevation Log</h3>
-              <p>Interactive waypoint and elevation tracking concept designed for offline trail planning.</p>
-              <div class="swiss-actions">
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="trail-gpx">Details</button>
-              </div>
+            <article class="swiss-cell open-detail-btn" data-cat="altitudian" data-item-id="altitudian-wayframes" tabindex="0">
+              <div class="swiss-meta"><span>03</span><span>Altitudian</span></div>
+              <h3>Altitudian &mdash; Wayframes</h3>
+              <p>High-altitude landscape frames and visual trail stories gathered across expeditions.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell" data-cat="acadestian">
-              <div class="swiss-meta"><span>Acadestian</span><span class="meta-live">Live</span></div>
-              <h3>Acadestian Learning Suite</h3>
-              <p>Academic productivity hub and structured educational web applications for focused study.</p>
-              <div class="swiss-actions">
-                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live &#8599;</a>
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="acadestian">Details</button>
-              </div>
+            <article class="swiss-cell open-detail-btn" data-cat="acadestian" data-item-id="acadestian-trace" tabindex="0">
+              <div class="swiss-meta"><span>04</span><span>Acadestian</span></div>
+              <h3>Acadestian &mdash; Trace</h3>
+              <p>Client-side similarity and literature pre-screening application for transparent review.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell" data-cat="acadestian">
-              <div class="swiss-meta"><span>Acadestian</span><span>Placeholder</span></div>
-              <h3>Research &amp; Analytics Utility</h3>
-              <p>Client-side academic review and stylometric analysis tool supporting transparent manuscript auditing.</p>
-              <div class="swiss-actions">
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="research-util">Details</button>
-              </div>
+            <article class="swiss-cell open-detail-btn" data-cat="acadestian" data-item-id="acadestian-switchback" tabindex="0">
+              <div class="swiss-meta"><span>05</span><span>Acadestian</span></div>
+              <h3>Acadestian &mdash; Switchback</h3>
+              <p>Local stylometric writing audit utility running directly in the browser with zero retention.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell" data-cat="photography">
-              <div class="swiss-meta"><span>Photography</span><span>Coming Soon</span></div>
-              <h3>Adrian Soco Photography</h3>
-              <p>Dedicated visual storytelling brand showcasing portraits, mountain ridges, and atmospheric light.</p>
-              <div class="swiss-actions">
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="photography-brand">Details</button>
-              </div>
+            <article class="swiss-cell open-detail-btn" data-cat="photography" data-item-id="photo-alpine" tabindex="0">
+              <div class="swiss-meta"><span>06</span><span>Photography</span></div>
+              <h3>Adrian Soco Photography &mdash; Alpine Series</h3>
+              <p>Coming Soon editorial photography showcase capturing dawn ridgelines and sea of clouds.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell" data-cat="photography">
-              <div class="swiss-meta"><span>Photography</span><span>Placeholder</span></div>
-              <h3>Summit Dawn Series</h3>
-              <p>Curated high-altitude landscape frames capturing first light above the sea of clouds.</p>
-              <div class="swiss-actions">
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="summit-dawn">Details</button>
-              </div>
+            <article class="swiss-cell open-detail-btn" data-cat="photography" data-item-id="photo-portrait" tabindex="0">
+              <div class="swiss-meta"><span>07</span><span>Photography</span></div>
+              <h3>Adrian Soco Photography &mdash; Portrait &amp; Field</h3>
+              <p>Coming Soon visual storytelling collection focused on natural light and quiet presence.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell" data-cat="analytics">
-              <div class="swiss-meta"><span>Analytics &amp; BI</span><span>Placeholder</span></div>
-              <h3>Executive KPI &amp; BI Suite</h3>
-              <p>Operational performance dashboard translating raw business metrics into decision-ready insights.</p>
-              <div class="swiss-actions">
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="kpi-suite">Details</button>
-              </div>
+            <article class="swiss-cell open-detail-btn" data-cat="analytics" data-item-id="analytics-workforce" tabindex="0">
+              <div class="swiss-meta"><span>08</span><span>Analytics &amp; BI</span></div>
+              <h3>Analytics &amp; BI &mdash; Workforce Systems</h3>
+              <p>Operational reporting, executive dashboards, and workflow automation placeholder card.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
           </div>
         </div>
@@ -1720,9 +1831,38 @@
               <span>Replace with your personal photo at assets/profile.jpg</span>
             </div>
             <h3>Adrian Symon Soco</h3>
-            <p style="margin-bottom:0.35rem;">Analyst &middot; Explorer &middot; Creator &middot; Lifelong Learner</p>
+            <p style="margin-bottom:0.3rem;">Analyst &middot; Explorer &middot; Creator &middot; Lifelong Learner</p>
             <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0;">&ldquo;Beyond the Heights, Toward a Greater Self.&rdquo;</p>
           </aside>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <span class="eyebrow">Foundation</span>
+          <h2 class="section-display-title" style="margin-bottom:2rem;">Four Core Pillars</h2>
+          <div class="grid-4">
+            <div class="pillar-cell">
+              <span class="eyebrow">01</span>
+              <h3>Intelligence</h3>
+              <p>Data, business analytics, strategic thinking, and structured problem-solving.</p>
+            </div>
+            <div class="pillar-cell">
+              <span class="eyebrow">02</span>
+              <h3>Exploration</h3>
+              <p>Adventure, mountains, discovery, and personal challenges beyond comfort zones.</p>
+            </div>
+            <div class="pillar-cell">
+              <span class="eyebrow">03</span>
+              <h3>Creativity</h3>
+              <p>Photography, minimalist design, web technology, and intentional digital experiences.</p>
+            </div>
+            <div class="pillar-cell">
+              <span class="eyebrow">04</span>
+              <h3>Growth</h3>
+              <p>Education, discipline, continuous self-development, and lifelong learning.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1783,25 +1923,25 @@
           <div class="flagship-grid">
             <article class="flagship-card">
               <div class="brand-logo-stage"><img class="flagship-logo-img" data-logo="altitudian" alt="Altitudian"></div>
-              <span class="status-pill live">Live</span>
+              <span class="status-pill live">Live Site</span>
               <h3>Altitudian</h3>
               <p class="endorsement-line">Founded by Adrian Symon</p>
               <p>Hiking, mountaineering, exploration, and outdoor web applications built for high-altitude discovery.</p>
               <div class="flagship-actions">
-                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Live &#8599;</a>
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="altitudian">Details</button>
+                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Altitudian &#8599;</a>
+                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="altitudian-wayfinder">Details</button>
               </div>
             </article>
 
             <article class="flagship-card">
               <div class="brand-logo-stage"><img class="flagship-logo-img" data-logo="acadestian" alt="Acadestian"></div>
-              <span class="status-pill live">Live</span>
+              <span class="status-pill live">Live Site</span>
               <h3>Acadestian</h3>
               <p class="endorsement-line">Created by Adrian Symon</p>
               <p>Academic resources, educational web applications, and structured learning companions.</p>
               <div class="flagship-actions">
-                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Live &#8599;</a>
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="acadestian">Details</button>
+                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Acadestian &#8599;</a>
+                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="acadestian-trace">Details</button>
               </div>
             </article>
 
@@ -1820,7 +1960,7 @@
               <p class="endorsement-line">By Adrian Symon</p>
               <p>Portrait, mountain landscape, and visual storytelling capturing quiet clarity and authentic moments.</p>
               <div class="flagship-actions">
-                <button type="button" class="btn btn-primary btn-sm photo-site-trigger" data-item-id="photography-brand">Preview Details</button>
+                <button type="button" class="btn btn-primary btn-sm photo-site-trigger" data-item-id="photo-alpine">Preview Details</button>
               </div>
             </article>
           </div>
@@ -1834,7 +1974,7 @@
         <div class="container">
           <span class="eyebrow">Career &amp; Projects</span>
           <h1>Analytics, Apps &amp; Experience</h1>
-          <p>Turning complex data and ideas into structured digital solutions. Select any card to view its full spec sheet.</p>
+          <p>Turning complex data and ideas into structured digital solutions. Select any tile to inspect its full specification sheet.</p>
         </div>
       </section>
 
@@ -1844,46 +1984,36 @@
             <button class="filter-pill active" type="button" data-proj-filter="all">All</button>
             <button class="filter-pill" type="button" data-proj-filter="analytics">Analytics &amp; BI</button>
             <button class="filter-pill" type="button" data-proj-filter="webapp">Web Applications</button>
-            <button class="filter-pill" type="button" data-proj-filter="tools">Dashboards &amp; Tools</button>
+            <button class="filter-pill" type="button" data-proj-filter="tools">Tools &amp; Dashboards</button>
           </div>
 
           <div class="swiss-grid" id="projects-swiss-grid">
-            <article class="swiss-cell proj-item" data-proj-cat="webapp">
-              <div class="swiss-meta"><span>Web Application</span><span class="meta-live">Live</span></div>
-              <h3>Altitudian Web Platform</h3>
-              <p>Outdoor exploration and mountaineering web platform built with zero-build GitHub Pages architecture.</p>
-              <div class="swiss-actions">
-                <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live &#8599;</a>
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="altitudian">Details</button>
-              </div>
+            <article class="swiss-cell proj-item open-detail-btn" data-proj-cat="webapp" data-item-id="altitudian-wayfinder" tabindex="0">
+              <div class="swiss-meta"><span>01</span><span>Web Application</span></div>
+              <h3>Altitudian &mdash; Wayfinder</h3>
+              <p>Interactive trail mapping and offline GPX companion built for alpine route planning.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell proj-item" data-proj-cat="webapp">
-              <div class="swiss-meta"><span>Web Application</span><span class="meta-live">Live</span></div>
-              <h3>Acadestian Learning Suite</h3>
-              <p>Academic resource platform and educational web utilities designed for structured research.</p>
-              <div class="swiss-actions">
-                <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Live &#8599;</a>
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="acadestian">Details</button>
-              </div>
+            <article class="swiss-cell proj-item open-detail-btn" data-proj-cat="webapp" data-item-id="acadestian-trace" tabindex="0">
+              <div class="swiss-meta"><span>02</span><span>Web Application</span></div>
+              <h3>Acadestian &mdash; Trace</h3>
+              <p>Client-side similarity and literature pre-screening application for transparent review.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell proj-item" data-proj-cat="analytics">
-              <div class="swiss-meta"><span>Analytics &amp; BI</span><span>Placeholder</span></div>
-              <h3>Executive KPI &amp; BI Suite</h3>
-              <p>Operational reporting dashboard consolidating business metrics into executive-ready views.</p>
-              <div class="swiss-actions">
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="kpi-suite">Details</button>
-              </div>
+            <article class="swiss-cell proj-item open-detail-btn" data-proj-cat="tools" data-item-id="acadestian-switchback" tabindex="0">
+              <div class="swiss-meta"><span>03</span><span>Tools &amp; Dashboards</span></div>
+              <h3>Acadestian &mdash; Switchback</h3>
+              <p>Local stylometric writing audit utility running directly in the browser.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
 
-            <article class="swiss-cell proj-item" data-proj-cat="tools">
-              <div class="swiss-meta"><span>Dashboards &amp; Tools</span><span>Placeholder</span></div>
-              <h3>Research &amp; Analytics Utility</h3>
-              <p>Client-side stylometric and structural review tool built for fast browser-based analysis.</p>
-              <div class="swiss-actions">
-                <button type="button" class="btn btn-outline btn-sm open-detail-btn" data-item-id="research-util">Details</button>
-              </div>
+            <article class="swiss-cell proj-item open-detail-btn" data-proj-cat="analytics" data-item-id="analytics-workforce" tabindex="0">
+              <div class="swiss-meta"><span>04</span><span>Analytics &amp; BI</span></div>
+              <h3>Analytics &amp; BI &mdash; Workforce Systems</h3>
+              <p>Operational reporting, executive dashboards, and workflow automation placeholder card.</p>
+              <span class="swiss-inspect">Inspect &rarr;</span>
             </article>
           </div>
         </div>
@@ -1897,7 +2027,7 @@
             <div class="timeline-row">
               <div class="timeline-date">YYYY &ndash; Present</div>
               <div>
-                <h3 style="font-size:1.1rem; margin-bottom:0.3rem;">[Current Role &mdash; e.g., Business Intelligence / Data Analyst]</h3>
+                <h3 style="font-size:1.1rem; margin-bottom:0.3rem;">[Current Role &mdash; e.g., Workforce Management / BI Analyst]</h3>
                 <p style="color:var(--text-secondary); font-size:0.92rem;">[Company Name] &mdash; Operational reporting, executive dashboards, data modeling, and process optimization.</p>
               </div>
             </div>
@@ -1931,19 +2061,19 @@
             <p>Update the placeholder links below with your preferred email address and social profiles.</p>
             <div style="display:flex; flex-direction:column; gap:1rem;">
               <div>
-                <strong style="display:block; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">Email</strong>
+                <strong style="display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">Email</strong>
                 <a href="mailto:hello@adriansymon.com" style="font-weight:600;">[your.email@example.com]</a>
               </div>
               <div>
-                <strong style="display:block; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">GitHub</strong>
+                <strong style="display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">GitHub</strong>
                 <a href="https://github.com/adriansymon" target="_blank" rel="noopener noreferrer" style="font-weight:600;">github.com/adriansymon &#8599;</a>
               </div>
               <div>
-                <strong style="display:block; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">LinkedIn</strong>
+                <strong style="display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">LinkedIn</strong>
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style="font-weight:600;">[linkedin.com/in/your-profile] &#8599;</a>
               </div>
               <div>
-                <strong style="display:block; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">Ecosystem</strong>
+                <strong style="display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">Ecosystem</strong>
                 <div style="display:flex; gap:1rem; margin-top:0.3rem; flex-wrap:wrap;">
                   <a href="https://adriansymon.github.io/altitudian/" target="_blank" rel="noopener noreferrer" class="editorial-link" style="font-size:0.86rem;">Altitudian &#8599;</a>
                   <a href="https://adriansymon.github.io/acadestian/" target="_blank" rel="noopener noreferrer" class="editorial-link" style="font-size:0.86rem;">Acadestian &#8599;</a>
@@ -1982,6 +2112,42 @@
               <button type="submit" class="btn btn-primary">Send Message</button>
               <p class="form-status" id="form-status" aria-live="polite"></p>
             </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-display-title" style="margin-bottom:2rem;">Common Questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How are Altitudian, Acadestian, and Adrian Soco Photography connected?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-body">
+                <p>They operate under an endorsed brand architecture led by Adrian Symon—each maintains its own dedicated website, visual identity, and purpose while sharing a unified standard of craft.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>Are you available for analytics, BI, or web collaborations?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-body">
+                <p>Yes—use the inquiry form above or connect via LinkedIn/GitHub to discuss reporting systems, dashboards, or independent digital projects.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>When will the Adrian Soco Photography website launch?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-body">
+                <p>The dedicated photography portfolio is currently in curation. Once live, it will link directly from the Flagship Ventures showcase and Ecosystem Index.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -2080,14 +2246,15 @@
     const PHOTOGRAPHY_SITE_URL = "";
 
     /* =========================================================
-       1. EXACT EMBEDDED LOGOS (PIXEL-ACCURATE BASE64 DATA URIS)
+       1. EXACT EMBEDDED LOGOS (VERBATIM BASE64 DATA URIS)
        ========================================================= */
     const LOGOS = {
       'wordmark-light': 'data:image/png;base64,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',
       'wordmark-dark': 'data:image/png;base64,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',
       'altitudian': 'data:image/png;base64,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',
       'acadestian': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKsAAABwCAMAAABWz3DHAAAAwFBMVEUTIx8VYWQASCQA/wAAAAALXWUWKCYAVVUMYWoUJiUAPT0VJyUUJiUPJyYVJyUUJiUAfn4VJiULXGYLXGULXWYLXWYLXWULXWUVHBwKWGgAP38KZWcAVQAMYGgA//8AAP8TKhkAAH8MYWkMYGgMYGkMYGkmJiYAPAAASWsVGjEHS1MAVaoMYWkAfwAzMzMAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABcJNGjAAAAMHRSTlMgFwcBAPz6A/6SBC6wEtFPAm8t0G5Pj6wLEwQQAy0BARICSmyuxwYEBwwLA40CBQTsSSkdAAAJSElEQVR42u1bi3abOBBld4UFEhJvbPxI3KRN233+/9/taCRhwOAgW26ds6vTJBiEdLmauTMa04B8nBb8j/WDYaUsU7/p88NjperXbwwPs4fGCuh+r5t1WZZNvTPAHxQrJbQqI9PCP3eewAZ3gVqUUdi1KKpJ9qBYKamiHlSF9pX88ZBYGUANRy1qfJiBd6zbPtTuCMyAPhxWSuo+n6fDNsseDOsnUoSTzYcVeMZKs3U0DTYsbgYbeJeAGajR+rGwZnMW4IfYwC+tsxbgg9jArwZE4R2J9Yk125WXsAKx2aNgNY6FP2PMEZ6+kViPWJ/aEkCVVVEU9fqMVA8W6w+rDq7NTn+q7mCxHnkFa4WwT7Y0y+i00N5IrDesfyh0B2DXAJ+Wr5uI9Yb1mZRRcXL06bBwG7GBNxGow6KvSZQ0von1h3VddQagiT34Trc8YYUlH0KdDbjF9QHBm70W9HyH6JnYO9aIMlL6JfaOWKdTmRuIvWvtjZahT2LviZVNB6+rib0n1idCQ5/E3tcGJuPB1cR6xppRpnDo2utMPAjDlvz10/cwW7v2xNQxp+PBtcQG/hjFiKCrruuqMEYwR+ynnxhjAemn4s8yjCKzh6nQgT5NxoMrifWCVZWqiqocbLM0nu1McWP3k2wAka7DM0y6NNjOVLfYz8BKp5GGYbmbT2OvstjgXkiBvArImykbXWWxwa1QaRXOFDCiMrtQN2p/sA0ANfWlUouyWDpDbOVO7C1YGaHN+0Wh56z0JAXBLVCLLxdrbXonOFOTvYLY4AYDmLPUaLTF3oWhF4u9FissbvUOqTb9Y9Oy5U5scC1Uuh58NRhFJmh1X232ZGuO2KcfgRWgfo46nCD766aq60K1+uWlqlQCg7Axds3IljOxwXVQW+NVUVg2VTFled92Rf1akOdu9x2d49093R0rsFrqbKpsDE7KtpTSTFUIKd1u2ZiwMprwQ1dir8L6i1rTKFrXvT3ARJpIt9SqG+y+J3gt3V7aCK7R1bWa+fNBFYgXEjMdDxyJDa6AChIUfXmxW4ElbYuydf71d+lksYF7CKhhNV912upQmgtvzwoCZ6gFLH8x9w4L7GPBsezbOOBnHdjpbMvJYp2x0i9Axqh8qVFO2y69UNtyJDZwpXWt3l7JxpttS2RR11XTrNVeVm1nm/qbrbFsp72r3D3fCavKV4ohqZmWrPagdts2xvYW2byXM/sNuMMLG468Fs2uv6vL8Litq3UYRtFlMDNJgYPFOmF9IkXvXasn5LfQOC/kWvRCbcvJYp0167lzMqS5vIzT5lpzJXnc7j7dLRZ03t1WX94Fqlf5omwtf8XoKqzAE31ZLwKq2gHBzL5dUO7uxytVlJbhQqC9WsB0SX65xQbXIY0WI+1714xslfROseBC8eId7yLZt3LOYtk9YsG2Kh2RQltr9ZjNYEr65Bvre2WW+da+E7yWfdsRuEBtm+gqqB2Wue33MtlajDW7mtR+2WKGWb9Y6ah2NUpRRpWC4bW+KOlUfdx+96kDrHutGWGodK+pXrEkcIB/BywNHGrVKkgKTVZoJKkavgOx+zwUkmipwAYLodYhbl3Dcl3Vh3ZRpGnbdgdPcvh2Xl1uwn6dplpY4w6W2WqFOJuXQzbcrKiSwKmp4gDbbrFU8DTeGgy+X9jVjWa9/PxKl37luYxXMNWmNlWL7QDHO0kk4M/mvgtr26JtKSE+c8KMVmsNlHn7LxjP3a6Rbhc/+RJe6S+Yr/rCeQLs+Ar3MhvIKHmAtgjrMyEfBqtDDv5hsH4cXkUax+IHY+VSHt13C6lcQXPBmsqE34aVkni1yt2/1OOxI1YO3eU/t/G6ceXHttzlPobd3eYJpsdwJ/YrS5fNnfITr8ltNrBBu5Mbd16XYRWrtLOaXNyCFXxkFUskdt8/zfSPJX8/0lL4IPZ9rKP+5h5C/iIJYD1OKjMb6TQbC/YZr8lKKCuQ7rrOl/AKHpj60iy+imGZVsMRN2mcJKcV43mSJHlPb9TlJO3xyof91eU8hY88gT5xmqrjDQwTGx4H44NOy1zPEvN5rHt4bo4P3zd74FnGCRoG0fMlOCezOgkn0HAM1sD2SA2VMs/VKWRet1S7sLQDyETi2Yxs1I2rWP+Bg3leA7idWmLpYNlyPTnMJ4Ve8BztCc7Hb8YEACtTB+oxRKJ6/A3XVX/wgwSoxNs454Lw1GKNNSI1PvDEUKgTKfM0HilSMLTweJVSIUjSIzZX/b/C5BLHTNRv6BLjTMoXVU9Gv1odEFKpyGaD4DlhUvWDj4lEFThZlx7BdNvg+Prppe3Eh44TjARFdm6y4t3hd6tJHLGmRDCmDOM4mNz4Vm5sxUyuOqg0gXF19ojdmRVyebpNaBYYMXSAcAjL9QRWRRK4iGrSEIsjWoaPSnRFnnZGLPABrBabSeFWmWBDcxNoyNZJjp1xdVjBibhRoAFW0nE+bQNy1W98MMJALfLEeFJsHcTGAoUmiaHhr1SfVuc46WxgP8BqfF8/2kKsGAfA7IUA45d4JzVWyoZZCphgHGusyYl2jZWvxgpqwKKXHCexpmqUXDrxmpwupFaB5Chqi1ivaN5hlWdYc9Y1vCWXRqgmeVUimG8cbYADKto3h5i8oSSIwfOg4SvfWm20FPM+VmWfsrcQG4FLbBxAnNurxcMcsKJg2Ulsykbxb0z2TMX376m+mwlmeU0RA/LHO6bVOFTdIOAGuWFGbaXFOtCBWA0grA78ugQrrp7o+GBCZzBMnKKHkPFJRRShR5Pt5v38lZ8iNIcr6kdQVFvDq+4tmMFqrUhIO0+HlWpmznlVyeD34WIjLLRcCOcQRuQbfpKcp3g1hVxUX07tGfamV0RpX6zQcfNsqV58xQAXPD5JSIySxtGmJU9F30WGjhr0XAb65jZvzW085p0frxJh01t1ftV/FnUvHkjjdiaYU5wuTrmOENT2zs2eR6bMJgmpfmqhH1qpnfHJLkuyWLnWxMS40d8ojwmc4OoeCM/SyLmIzXEKf4TRMCkTCGYyAVCsO2Nu4Hi3vR30SeKeMDcifISp4TIkWW8qyQGezQWLKU5SU0hcuOfe9KVAjP7C0dk2Ynhm0/8kvp51NiNtFuavFFsvMlC6t/VGpvPFUzWVnpdbdEfaO2N9Asc5r8mo06cJWW/w/X5vh1Mo6H+87vI/1l77F56skQ5AsdVxAAAAAElFTkSuQmCC',
-      'portrait': 'data:image/png;base64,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'
+      'portrait': 'data:image/png;base64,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',
+      'portrait-white': 'data:image/png;base64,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'
     };
 
     // Hydrate all <img> elements with exact logo data URIs
@@ -2097,116 +2264,114 @@
     });
 
     /* =========================================================
-       2. CATALOG DATA FOR SPLIT-VIEW DETAIL MODAL (5-ROW SPEC SHEET)
+       2. CATALOG DATA FOR SPLIT-VIEW DETAIL MODAL (8 ITEMS)
        ========================================================= */
     const ITEMS = {
-      altitudian: {
-        eyebrow: 'Flagship Venture · Outdoor',
-        title: 'Altitudian',
-        desc: 'Hiking, mountaineering, trail discovery, and outdoor web applications built for explorers who measure growth in elevation, preparation, and resilience.',
-        category: 'Outdoor & Mountaineering',
+      'altitudian-wayfinder': {
+        eyebrow: 'Altitudian · 01',
+        title: 'Altitudian — Wayfinder',
+        desc: 'Interactive trail mapping and offline GPX companion built for hikers and mountaineers planning elevation profiles, checkpoints, and summit approaches.',
+        category: 'Altitudian / Outdoor Web App',
         status: 'Live',
         role: 'Founder & Developer',
-        tools: 'HTML, CSS, Vanilla JS, GitHub Pages',
+        tools: 'HTML, CSS, Vanilla JS, GPX Mapping',
         linkText: 'adriansymon.github.io/altitudian/',
         linkUrl: 'https://adriansymon.github.io/altitudian/',
         visualType: 'logo',
         logoKey: 'altitudian'
       },
-      acadestian: {
-        eyebrow: 'Flagship Venture · EdTech',
-        title: 'Acadestian',
-        desc: 'An intellectual hub for academic resources, educational web applications, and structured learning companions supporting clarity, discipline, and curiosity.',
-        category: 'Academic & EdTech',
+      'altitudian-waypoints': {
+        eyebrow: 'Altitudian · 02',
+        title: 'Altitudian — Waypoints',
+        desc: 'Personal mountaineering and hiking chronicle documenting peaks summited, ridge traverses, weather conditions, and reflections from the trail.',
+        category: 'Altitudian / Expedition Chronicle',
+        status: 'Live',
+        role: 'Founder & Climber',
+        tools: 'Trail Logging, Elevation Notes, Web Publishing',
+        linkText: 'adriansymon.github.io/altitudian/',
+        linkUrl: 'https://adriansymon.github.io/altitudian/',
+        visualType: 'logo',
+        logoKey: 'altitudian'
+      },
+      'altitudian-wayframes': {
+        eyebrow: 'Altitudian · 03',
+        title: 'Altitudian — Wayframes',
+        desc: 'High-altitude landscape frames and visual trail stories gathered across mountain expeditions, pairing atmosphere with field notes.',
+        category: 'Altitudian / Outdoor Visuals',
+        status: 'Live',
+        role: 'Founder & Photographer',
+        tools: 'Alpine Photography, Editorial Curation',
+        linkText: 'adriansymon.github.io/altitudian/',
+        linkUrl: 'https://adriansymon.github.io/altitudian/',
+        visualType: 'logo',
+        logoKey: 'altitudian'
+      },
+      'acadestian-trace': {
+        eyebrow: 'Acadestian · 04',
+        title: 'Acadestian — Trace',
+        desc: 'Client-side similarity and literature pre-screening application designed to help researchers and students audit manuscripts transparently.',
+        category: 'Acadestian / Academic Web App',
         status: 'Live',
         role: 'Creator & Developer',
-        tools: 'Web Applications, Learning Tools, GitHub Pages',
+        tools: 'Client-Side JS, Text Comparison, EdTech UI',
         linkText: 'adriansymon.github.io/acadestian/',
         linkUrl: 'https://adriansymon.github.io/acadestian/',
         visualType: 'logo',
         logoKey: 'acadestian'
       },
-      'photography-brand': {
-        eyebrow: 'Flagship Venture · Creative',
-        title: 'Adrian Soco Photography',
-        desc: 'A dedicated visual storytelling brand showcasing portraits, high-altitude mountain landscapes, and atmospheric light captured across expeditions and everyday life.',
-        category: 'Photography & Visual Storytelling',
+      'acadestian-switchback': {
+        eyebrow: 'Acadestian · 05',
+        title: 'Acadestian — Switchback',
+        desc: 'Local stylometric writing audit utility running directly inside the browser with zero server retention for fast structural feedback.',
+        category: 'Acadestian / Writing Utility',
+        status: 'Live',
+        role: 'Creator & Developer',
+        tools: 'JavaScript, Stylometrics, Privacy-First Design',
+        linkText: 'adriansymon.github.io/acadestian/',
+        linkUrl: 'https://adriansymon.github.io/acadestian/',
+        visualType: 'logo',
+        logoKey: 'acadestian'
+      },
+      'photo-alpine': {
+        eyebrow: 'Adrian Soco Photography · 06',
+        title: 'Adrian Soco Photography — Alpine Series',
+        desc: 'Curated high-altitude landscape photography series capturing dawn ridgelines, mountain mist, and quiet atmospheric light above the clouds.',
+        category: 'Photography / Landscape',
         status: PHOTOGRAPHY_SITE_URL ? 'Live' : 'Coming Soon',
         role: 'Photographer & Creative Director',
-        tools: 'Landscape, Portrait, Editorial Framing',
-        linkText: PHOTOGRAPHY_SITE_URL ? PHOTOGRAPHY_SITE_URL : 'Launching Soon',
+        tools: 'Landscape Composition, Natural Light, Color Grading',
+        linkText: PHOTOGRAPHY_SITE_URL ? PHOTOGRAPHY_SITE_URL : 'Coming Soon',
         linkUrl: PHOTOGRAPHY_SITE_URL,
         visualType: 'photo-lockup'
       },
-      'summit-01': {
-        eyebrow: 'Altitudian · Expedition Log',
-        title: 'Alpine Summit Milestone 01',
-        desc: 'Documented climb log, elevation profile, and personal reflections gathered along the ridge. Swap this placeholder with your real peak details and trail photography.',
-        category: 'Altitudian / Mountaineering',
-        status: 'Placeholder Entry',
-        role: 'Climber & Author',
-        tools: 'Trail Logging, Elevation Notes, Photography',
-        linkText: 'adriansymon.github.io/altitudian/',
-        linkUrl: 'https://adriansymon.github.io/altitudian/',
-        visualType: 'placeholder',
-        assetHint: 'assets/photo-1.jpg'
-      },
-      'trail-gpx': {
-        eyebrow: 'Altitudian · Outdoor Feature',
-        title: 'Trail GPX & Elevation Log',
-        desc: 'Interactive waypoint and elevation tracking concept designed for offline trail planning, checkpoint pacing, and post-hike chronicle exports.',
-        category: 'Altitudian / Outdoor App',
-        status: 'In Development',
-        role: 'Product Designer & Developer',
-        tools: 'JavaScript, GPX Parsing, Mapping UI',
-        linkText: 'adriansymon.github.io/altitudian/',
-        linkUrl: 'https://adriansymon.github.io/altitudian/',
-        visualType: 'placeholder',
-        assetHint: 'assets/trail-preview.jpg'
-      },
-      'research-util': {
-        eyebrow: 'Acadestian · EdTech Tool',
-        title: 'Research & Analytics Utility',
-        desc: 'Client-side academic review and stylometric analysis utility built for transparent manuscript auditing right inside the browser with zero server retention.',
-        category: 'Acadestian / Dashboards & Tools',
-        status: 'Placeholder Tool',
-        role: 'Creator & Developer',
-        tools: 'Client-Side JS, Text Analytics, Privacy-First UI',
-        linkText: 'adriansymon.github.io/acadestian/',
-        linkUrl: 'https://adriansymon.github.io/acadestian/',
-        visualType: 'placeholder',
-        assetHint: 'assets/acadestian-tool.jpg'
-      },
-      'summit-dawn': {
-        eyebrow: 'Adrian Soco Photography · Series',
-        title: 'Summit Dawn Series',
-        desc: 'Curated high-altitude landscape frames capturing first light above the sea of clouds. Drop your images into assets/photo-1.jpg through photo-6.jpg when ready.',
-        category: 'Photography / Landscape',
-        status: 'Placeholder Series',
-        role: 'Photographer',
-        tools: 'Natural Light, Alpine Composition, Color Grading',
+      'photo-portrait': {
+        eyebrow: 'Adrian Soco Photography · 07',
+        title: 'Adrian Soco Photography — Portrait & Field',
+        desc: 'Visual storytelling collection focused on natural light, candid human expression, and minimalist environmental framing.',
+        category: 'Photography / Portrait & Field',
+        status: PHOTOGRAPHY_SITE_URL ? 'Live' : 'Coming Soon',
+        role: 'Photographer & Creative Director',
+        tools: 'Portrait Framing, Visual Storytelling, Editorial',
         linkText: PHOTOGRAPHY_SITE_URL ? PHOTOGRAPHY_SITE_URL : 'Coming Soon',
         linkUrl: PHOTOGRAPHY_SITE_URL,
-        visualType: 'placeholder',
-        assetHint: 'assets/photo-1.jpg'
+        visualType: 'photo-lockup'
       },
-      'kpi-suite': {
-        eyebrow: 'Professional Portfolio · BI',
-        title: 'Executive KPI & BI Suite',
-        desc: 'Operational performance dashboard translating raw business datasets into executive-ready indicators, trend forecasts, and automated variance alerts.',
+      'analytics-workforce': {
+        eyebrow: 'Analytics & BI · 08',
+        title: 'Analytics & BI — Workforce Systems',
+        desc: 'Operational reporting, executive KPI dashboards, and automated workflow systems translating complex business data into clear strategic decisions.',
         category: 'Analytics & Business Intelligence',
         status: 'Placeholder Case Study',
         role: 'Business Intelligence Analyst',
         tools: 'Power BI, SQL, Python, Reporting Automation',
         linkText: 'github.com/adriansymon',
         linkUrl: 'https://github.com/adriansymon',
-        visualType: 'placeholder',
-        assetHint: 'assets/dashboard-preview.jpg'
+        visualType: 'editorial-card'
       }
     };
 
     /* =========================================================
-       3. ROUTING, THEME, HOVER-REVEAL FILTERING, MODAL & MOTION
+       3. ROUTING, THEME, HOVER-REVEAL FILTERING, MODAL & FAQ
        ========================================================= */
     document.addEventListener('DOMContentLoaded', function () {
       var yearEl = document.getElementById('current-year');
@@ -2272,11 +2437,10 @@
         });
       });
 
-      // Smooth scroll triggers (e.g., [ EXPLORE ] tag)
+      // Smooth scroll triggers
       document.querySelectorAll('[data-scroll-to]').forEach(function (el) {
         el.addEventListener('click', function () {
-          var targetId = el.getAttribute('data-scroll-to');
-          var targetEl = document.getElementById(targetId);
+          var targetEl = document.getElementById(el.getAttribute('data-scroll-to'));
           if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
         });
       });
@@ -2298,9 +2462,7 @@
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               statementTags.forEach(function (tag, idx) {
-                setTimeout(function () {
-                  tag.classList.add('in-view');
-                }, idx * 140);
+                setTimeout(function () { tag.classList.add('in-view'); }, idx * 140);
               });
             }
           });
@@ -2310,22 +2472,31 @@
       }
 
       // 4-Column Hover-Reveal Category Strip -> Live Filter Swiss Hairline Grid
+      // Clicking an active non-ALL filter resets back to ALL
       var catCards = document.querySelectorAll('.cat-card');
       var homeCells = document.querySelectorAll('#home-swiss-grid .swiss-cell');
+
+      function applyCategoryFilter(cat) {
+        catCards.forEach(function (c) {
+          var isActive = c.getAttribute('data-cat') === cat;
+          c.classList.toggle('active', isActive);
+          c.setAttribute('aria-selected', String(isActive));
+        });
+
+        homeCells.forEach(function (cell) {
+          var cellCat = cell.getAttribute('data-cat');
+          cell.classList.toggle('hidden', cat !== 'all' && cellCat !== cat);
+        });
+      }
 
       catCards.forEach(function (card) {
         card.addEventListener('click', function () {
           var cat = card.getAttribute('data-cat');
-          catCards.forEach(function (c) {
-            var active = c === card;
-            c.classList.toggle('active', active);
-            c.setAttribute('aria-selected', String(active));
-          });
-
-          homeCells.forEach(function (cell) {
-            var cellCat = cell.getAttribute('data-cat');
-            cell.classList.toggle('hidden', cat !== 'all' && cellCat !== cat);
-          });
+          if (cat !== 'all' && card.classList.contains('active')) {
+            applyCategoryFilter('all');
+          } else {
+            applyCategoryFilter(cat);
+          }
         });
       });
 
@@ -2343,21 +2514,19 @@
         });
       });
 
-      // Adrian Soco Photography Trigger (Opens external site if PHOTOGRAPHY_SITE_URL is set, else opens Detail Modal)
+      // Adrian Soco Photography Trigger
       document.querySelectorAll('.photo-site-trigger').forEach(function (btn) {
-        if (PHOTOGRAPHY_SITE_URL) {
-          btn.textContent = 'Visit Live ↗';
-        }
+        if (PHOTOGRAPHY_SITE_URL) btn.textContent = 'Visit Live ↗';
         btn.addEventListener('click', function () {
           if (PHOTOGRAPHY_SITE_URL) {
             window.open(PHOTOGRAPHY_SITE_URL, '_blank', 'noopener,noreferrer');
           } else {
-            openDetailModal('photography-brand');
+            openDetailModal('photo-alpine');
           }
         });
       });
 
-      // Split-View Detail Modal with 5-Row Editorial Metadata Spec Sheet
+      // Split-View Detail Modal
       var modal = document.getElementById('detail-modal');
       var modalClose = document.getElementById('modal-close-btn');
       var mStage = document.getElementById('modal-preview-stage');
@@ -2375,20 +2544,25 @@
         var item = ITEMS[itemId];
         if (!item || !modal) return;
 
+        mStage.classList.remove('editorial-card-stage');
+        var statusClass = item.status === 'Live' ? 'status-pill live' : 'status-pill soon';
+
         if (item.visualType === 'logo') {
-          mStage.innerHTML = '<img class="modal-brand-img" src="' + LOGOS[item.logoKey] + '" alt="' + item.title + '">';
+          mStage.innerHTML =
+            '<img class="modal-brand-img" src="' + LOGOS[item.logoKey] + '" alt="' + item.title + '">' +
+            '<span class="' + statusClass + '" style="margin-bottom:0;">' + item.status + '</span>';
         } else if (item.visualType === 'photo-lockup') {
           mStage.innerHTML =
             '<div class="photo-brand-lockup">' +
-              '<img src="' + LOGOS.portrait + '" alt="Adrian Soco Photography" style="height:96px;">' +
-              '<div class="photo-brand-text"><strong style="font-size:1.45rem;">Adrian Soco</strong><span style="font-size:0.76rem;">Photography</span></div>' +
-            '</div>';
+              '<img src="' + LOGOS.portrait + '" alt="Adrian Soco Photography" style="height:92px;">' +
+              '<div class="photo-brand-text"><strong style="font-size:1.4rem;">Adrian Soco</strong><span style="font-size:0.74rem;">Photography</span></div>' +
+            '</div>' +
+            '<span class="' + statusClass + '" style="margin-bottom:0;">' + item.status + '</span>';
         } else {
+          mStage.classList.add('editorial-card-stage');
           mStage.innerHTML =
-            '<div class="modal-placeholder-box">' +
-              '<strong>Editorial Preview Slot</strong>' +
-              '<span>Drop your visual into ' + (item.assetHint || 'assets/preview.jpg') + '</span>' +
-            '</div>';
+            '<img src="' + LOGOS['wordmark-dark'] + '" alt="Adrian Symon" style="height:40px; width:auto;">' +
+            '<span style="font-size:0.76rem; letter-spacing:0.12em; text-transform:uppercase; opacity:0.82;">' + item.category + '</span>';
         }
 
         mEyebrow.textContent = item.eyebrow;
@@ -2408,9 +2582,9 @@
 
         var ctaHtml = '';
         if (item.linkUrl && item.status === 'Live') {
-          ctaHtml += '<a href="' + item.linkUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live Site &#8599;</a>';
+          ctaHtml += '<a href="' + item.linkUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Live Site &#8599;</a>';
         } else {
-          ctaHtml += '<button type="button" class="btn btn-primary" id="modal-inquire-btn">Notify / Inquire</button>';
+          ctaHtml += '<button type="button" class="btn btn-primary" id="modal-inquire-btn">Inquire / Notify Me</button>';
         }
         ctaHtml += '<button type="button" class="btn btn-outline" id="modal-dismiss-btn">Close</button>';
         mCtaRow.innerHTML = ctaHtml;
@@ -2437,6 +2611,12 @@
           e.stopPropagation();
           openDetailModal(btn.getAttribute('data-item-id'));
         });
+        btn.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDetailModal(btn.getAttribute('data-item-id'));
+          }
+        });
       });
 
       if (modalClose) modalClose.addEventListener('click', closeDetailModal);
@@ -2447,6 +2627,15 @@
       }
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeDetailModal();
+      });
+
+      // FAQ Accordions (Contact Page)
+      document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var item = trigger.parentElement;
+          var isOpen = item.classList.toggle('open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
+        });
       });
 
       // Contact Form Preview Feedback
@@ -2468,7 +2657,7 @@
        4. THREE.JS WEBGL 3D ALPINE MOUNTAIN HERO
        Light Mode: Bright Alpine-Mist / Glacier-White
        Dark Mode:  Deep Midnight Navy / Alpine Teal
-       Mountain Ridge Framed Higher in Upper Half of Viewport
+       Elevated Ridge Framed Clearly Above Stacked Headline
        ========================================================= */
     window.addEventListener('load', function () {
       if (typeof THREE === 'undefined') return;
@@ -2485,9 +2674,8 @@
 
       var scene = new THREE.Scene();
       var camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.1, 100);
-      // Camera angled slightly downward while terrain sits elevated so peaks occupy the upper half
       camera.position.set(0, 2.2, 14.5);
-      camera.lookAt(0, 1.8, 0);
+      camera.lookAt(0, 1.9, 0);
 
       function resizeRenderer() {
         var w = stage.clientWidth || window.innerWidth;
@@ -2512,8 +2700,7 @@
       scene.add(rimLight);
 
       var worldGroup = new THREE.Group();
-      // Elevate ridge into upper half of viewport above the stacked display headline
-      worldGroup.position.y = 1.85;
+      worldGroup.position.y = 2.05;
       scene.add(worldGroup);
 
       // Procedural Multi-Peak Jagged Alpine Ridge
@@ -2537,7 +2724,7 @@
         roughness: 0.62,
         metalness: 0.08,
         transparent: true,
-        opacity: 0.78,
+        opacity: 0.76,
         flatShading: true
       });
       var mountainMesh = new THREE.Mesh(planeGeo, mountainMat);
@@ -2571,7 +2758,6 @@
       var particles = new THREE.Points(pGeo, pMat);
       worldGroup.add(particles);
 
-      // Sync 3D Scene Palette with Light (Alpine-Mist) & Dark (Midnight Navy)
       function sync3DTheme() {
         var theme = document.documentElement.getAttribute('data-theme') || 'light';
         if (theme === 'dark') {
@@ -2599,7 +2785,6 @@
       var themeObs = new MutationObserver(sync3DTheme);
       themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-      // Smooth Mouse Parallax
       var targetX = 0;
       var targetY = 0;
       window.addEventListener('mousemove', function (e) {
@@ -2614,7 +2799,7 @@
 
         worldGroup.rotation.y += (targetX * 0.14 - worldGroup.rotation.y) * 0.035;
         worldGroup.rotation.x += (targetY * 0.06 - worldGroup.rotation.x) * 0.035;
-        worldGroup.position.y = 1.85 + Math.sin(clock * 0.9) * 0.12;
+        worldGroup.position.y = 2.05 + Math.sin(clock * 0.9) * 0.12;
 
         particles.rotation.y = clock * 0.25;
         renderer.render(scene, camera);
